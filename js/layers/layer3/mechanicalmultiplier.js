@@ -2980,7 +2980,6 @@ addLayer("chm", {
         return [
           new Decimal(7500).mul(player.chm.mechanicalBomb.add(1)),
           new Decimal(200).mul(player.chm.mechanicalBomb.add(1)),
-          new Decimal(10).mul(player.chm.mechanicalBomb.add(1)),
         ];
       },
       display() {
@@ -2990,8 +2989,6 @@ addLayer("chm", {
           format(this.cost()[0]) +
           " | Mechanical Multiplier Cost: " +
           format(this.cost()[1]) +
-          " | Grandeu cost: " +
-          format(this.cost()[2]) +
           " | Currently: " +
           format(this.effect()[0]) +
           "x to DP | " +
@@ -3011,14 +3008,12 @@ addLayer("chm", {
       canAfford() {
         return (
           player.b.points.gte(this.cost()[0]) &&
-          player.chm.points.gte(this.cost()[1]) &&
-          player.ct.grandeu.gte(this.cost()[2])
+          player.chm.points.gte(this.cost()[1])
         );
       },
       buyMax() {
         let costPerUnit1 = this.cost()[0];
         let costPerUnit2 = this.cost()[1];
-        let costPerUnit3 = this.cost()[2];
 
         if (costPerUnit1.lte(1)) {
           costPerUnit1 = new Decimal(1);
@@ -3039,24 +3034,14 @@ addLayer("chm", {
           max2 = new Decimal(1);
         }
 
-        if (costPerUnit3.lte(1)) {
-          costPerUnit3 = new Decimal(1);
-        }
-        let max3 = new Decimal(1);
-
-        max3 = player.ct.grandeu.div(costPerUnit3).floor();
-        if (max3.lte(1)) {
-          max3 = new Decimal(1);
-        }
-
-        let max = Decimal.min(max1, max2, max3);
-        return [max, costPerUnit1, costPerUnit2, costPerUnit3];
+        let max = Decimal.min(max1, max2);
+        return [max, costPerUnit1, costPerUnit2];
       },
       buy() {
-        let [max, costPerUnit1, costPerUnit2, costPerUnit3] = this.buyMax();
+        let [max, costPerUnit1, costPerUnit2] = this.buyMax();
         player.b.points = player.b.points.sub(costPerUnit1.mul(max));
         player.chm.points = player.chm.points.sub(costPerUnit2.mul(max));
-        player.ct.grandeu = player.ct.grandeu.sub(costPerUnit3.mul(max));
+
         player.chm.mechanicalBomb = player.chm.mechanicalBomb.add(max);
         setBuyableAmount(
           this.layer,
