@@ -21,6 +21,16 @@ addLayer("vo", {
       fiberOpticCable: new Decimal(0),
       transmissionTower: new Decimal(0),
       LVPole: new Decimal(0),
+      HVPole: new Decimal(0),
+      PTiles: new Decimal(0),
+      SuperchargedTetra: new Decimal(0),
+      OmegaVolt: new Decimal(0),
+      transistors: new Decimal(0),
+      dataStructure: new Decimal(0),
+      voltsDisunlocked: false,
+      canBuyMax: false,
+      autoBuy: false,
+      buy10: false,
     };
   },
   infoboxes: {
@@ -29,7 +39,6 @@ addLayer("vo", {
       body() {
         return `Electricity is created by the transfer of electrons(note the elec part). Volts measure electrical pressure, amps
         measure the flow rate of a current, and Watts = Volts * Amps(Total power). 
-        to calculate
              `;
       },
     },
@@ -42,11 +51,11 @@ addLayer("vo", {
     return player.points;
   }, // Get the current amount of baseResource
   type() {
-    if (player.vo.points.gte(1)) return "none";
+    if (player.vo.points.gte(1) || player.vo.voltsDisunlocked) return "none";
     else return "static";
   }, // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
   doReset(reset) {
-    let keep = [];
+    let keep = ["voltsDisunlocked"];
 
     if (layers[reset].row > this.row) {
       layerDataReset("vo", keep);
@@ -57,6 +66,7 @@ addLayer("vo", {
       voltaicSector();
       player.vo.functionRan = true;
     }
+    player.vo.voltsDisunlocked = true;
   },
   lightningMultiplier() {
     let mult = new Decimal(1);
@@ -65,6 +75,18 @@ addLayer("vo", {
       mult = mult.times(buyableEffect("vo", 12));
     if (player.vo.transmissionTower.gte(1))
       mult = mult.times(buyableEffect("vo", 13));
+    if (player.vo.LVPole.gte(1)) mult = mult.times(buyableEffect("vo", 14));
+    if (player.vo.HVPole.gte(1)) mult = mult.times(buyableEffect("vo", 21));
+    if (player.vo.PTiles.gte(1)) mult = mult.times(buyableEffect("vo", 22));
+    if (player.vo.SuperchargedTetra.gte(1))
+      mult = mult.times(buyableEffect("vo", 23));
+    if (player.vo.OmegaVolt.gte(1)) mult = mult.times(buyableEffect("vo", 24));
+    if (hasMilestone("co", 2)) mult = mult.times(2);
+    if (hasMilestone("co", 3)) mult = mult.times(2);
+    if (player.vo.transistors.gte(1))
+      mult = mult.times(buyableEffect("vo", 31));
+    if (player.vo.dataStructure.gte(1))
+      mult = mult.times(buyableEffect("vo", 32));
     return mult;
   },
   update() {
@@ -93,10 +115,24 @@ addLayer("vo", {
         if (player.vo.lightningTimer > 10) {
           player.vo.lightningTimer = 0;
           player.vo.points = player.vo.points.add(
-            new Decimal(Math.random() * 0.015).mul(this.lightningMultiplier()),
+            new Decimal(Math.random() * 0.2).mul(this.lightningMultiplier()),
           );
         }
       }
+    }
+    if (player.vo.autoBuy == true) {
+      buyBuyable("vo", "11");
+      buyBuyable("vo", "12");
+      buyBuyable("vo", "13");
+      buyBuyable("vo", "14");
+
+      buyBuyable("vo", "21");
+      buyBuyable("vo", "22");
+      buyBuyable("vo", "23");
+      buyBuyable("vo", "24");
+
+      buyBuyable("vo", "31");
+      buyBuyable("vo", "32");
     }
   },
 
@@ -119,7 +155,7 @@ addLayer("vo", {
   gainMult() {
     // Calculate the multiplier for main currency from bonuses
     mult = new Decimal(1);
-
+    if (hasMilestone("co", 2)) mult = mult.times(2);
     return mult;
   },
   gainExp() {
@@ -157,7 +193,17 @@ addLayer("vo", {
         );
       },
       effect() {
-        return new Decimal(1.2).add(player.vo.copperRod.mul(0.08));
+        if (player.vo.copperRod.lt(3))
+          return new Decimal(1).plus(player.vo.copperRod.mul(0.1));
+        else
+          return math(
+            hasMilestone("co", 3),
+            Decimal.log(player.vo.copperRod.plus(1), 2.43),
+            "*",
+            2,
+            "decimal",
+            false,
+          );
       },
       canAfford() {
         return player[this.layer].points.gte(this.cost());
@@ -165,13 +211,20 @@ addLayer("vo", {
       unlocked() {
         return hasUpgrade("vo", 11);
       },
+
       buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
         player[this.layer].points = player[this.layer].points.sub(this.cost());
         player[this.layer].copperRod = player[this.layer].copperRod.add(1);
         setBuyableAmount(
           this.layer,
           this.id,
-          getBuyableAmount(this.layer, this.id).add(1),
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
         );
       },
       style: {
@@ -193,7 +246,17 @@ addLayer("vo", {
         );
       },
       effect() {
-        return new Decimal(1.4).add(player.vo.fiberOpticCable.mul(0.12));
+        if (player.vo.fiberOpticCable.lt(3))
+          return new Decimal(1).plus(player.vo.fiberOpticCable.mul(0.1));
+        else
+          return math(
+            hasMilestone("co", 2),
+            Decimal.log(player.vo.fiberOpticCable.plus(1), 2.3),
+            "*",
+            2,
+            "decimal",
+            false,
+          );
       },
       canAfford() {
         return player[this.layer].points.gte(this.cost());
@@ -202,13 +265,19 @@ addLayer("vo", {
         return player.vo.copperRod.gte(1);
       },
       buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
         player[this.layer].points = player[this.layer].points.sub(this.cost());
         player[this.layer].fiberOpticCable =
           player[this.layer].fiberOpticCable.add(1);
         setBuyableAmount(
           this.layer,
           this.id,
-          getBuyableAmount(this.layer, this.id).add(1),
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
         );
       },
       style: {
@@ -230,7 +299,14 @@ addLayer("vo", {
         );
       },
       effect() {
-        return new Decimal(1.7).add(player.vo.transmissionTower.mul(0.2));
+        return math(
+          hasMilestone("co", 2),
+          Decimal.log(player.vo.transmissionTower.plus(1), 2.2),
+          "*",
+          2,
+          "decimal",
+          false,
+        );
       },
       canAfford() {
         return player[this.layer].points.gte(this.cost());
@@ -239,17 +315,340 @@ addLayer("vo", {
         return player.vo.fiberOpticCable.gte(1);
       },
       buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
         player[this.layer].points = player[this.layer].points.sub(this.cost());
         player[this.layer].transmissionTower =
           player[this.layer].transmissionTower.add(1);
         setBuyableAmount(
           this.layer,
           this.id,
-          getBuyableAmount(this.layer, this.id).add(1),
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
         );
       },
       style: {
         "font-size": "17px",
+      },
+    },
+    14: {
+      cost(x) {
+        return new Decimal(20).add(player.vo.LVPole.mul(3.75));
+      },
+      title: "Low-Voltage Poles",
+      display() {
+        return (
+          "Buy Low-Voltage Poles to improve volt gain per lightning strike | Volt cost: " +
+          format(this.cost()) +
+          " | Currently: " +
+          format(this.effect()) +
+          "x"
+        );
+      },
+      effect() {
+        return math(
+          hasMilestone("co", 2),
+          Decimal.log(player.vo.LVPole.plus(1), 2),
+          "*",
+          2,
+          "decimal",
+          false,
+        );
+      },
+      canAfford() {
+        return player[this.layer].points.gte(this.cost());
+      },
+      unlocked() {
+        return player.vo.transmissionTower.gte(1);
+      },
+      buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
+        player[this.layer].points = player[this.layer].points.sub(this.cost());
+        player[this.layer].LVPole = player[this.layer].LVPole.add(1);
+        setBuyableAmount(
+          this.layer,
+          this.id,
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
+        );
+      },
+      style: {
+        "font-size": "17px",
+      },
+    },
+    21: {
+      cost(x) {
+        return new Decimal(27).mul(player.vo.HVPole.plus(1));
+      },
+      title: "High-Voltage Poles",
+      display() {
+        return (
+          "Buy High-Voltage Poles to improve volt gain per lightning strike | Volt cost: " +
+          format(this.cost()) +
+          " | Currently: " +
+          format(this.effect()) +
+          "x"
+        );
+      },
+      effect() {
+        return math(
+          hasMilestone("co", 3),
+          Decimal.log(player.vo.HVPole.plus(1), 1.8),
+          "*",
+          2,
+          "decimal",
+          false,
+        );
+      },
+      canAfford() {
+        return player[this.layer].points.gte(this.cost());
+      },
+      unlocked() {
+        return player.vo.LVPole.gte(1);
+      },
+      buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
+        player[this.layer].points = player[this.layer].points.sub(this.cost());
+        player[this.layer].HVPole = player[this.layer].HVPole.add(1);
+        setBuyableAmount(
+          this.layer,
+          this.id,
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
+        );
+      },
+      style: {
+        "font-size": "15px",
+      },
+    },
+    22: {
+      cost(x) {
+        return new Decimal(40).mul(player.vo.PTiles.plus(1));
+      },
+      title: "Piezoelectric Tiles",
+      display() {
+        return (
+          "Buy Piezoelectric Tiles to improve volt gain per lightning strike | Volt cost: " +
+          format(this.cost()) +
+          " | Currently: " +
+          format(this.effect()) +
+          "x"
+        );
+      },
+      effect() {
+        return math(
+          hasMilestone("co", 3),
+          Decimal.log(player.vo.PTiles.plus(1), 1.6),
+          "*",
+          2,
+          "decimal",
+          false,
+        );
+      },
+      canAfford() {
+        return player[this.layer].points.gte(this.cost());
+      },
+      unlocked() {
+        return player.vo.HVPole.gte(1);
+      },
+      buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
+        player[this.layer].points = player[this.layer].points.sub(this.cost());
+        player[this.layer].PTiles = player[this.layer].PTiles.add(1);
+        setBuyableAmount(
+          this.layer,
+          this.id,
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
+        );
+      },
+      style: {
+        "font-size": "15px",
+      },
+    },
+    23: {
+      cost(x) {
+        return new Decimal(50).mul(player.vo.SuperchargedTetra.plus(1));
+      },
+      title: "Supercharged Tetra",
+      display() {
+        return (
+          "Buy Supercharged Tetras to improve volt gain per lightning strike | Volt cost: " +
+          format(this.cost()) +
+          " | Currently: " +
+          format(this.effect()) +
+          "x"
+        );
+      },
+      effect() {
+        return Decimal.log(player.vo.SuperchargedTetra.plus(1), 1.3);
+      },
+      canAfford() {
+        return player[this.layer].points.gte(this.cost());
+      },
+      unlocked() {
+        return player.vo.PTiles.gte(1);
+      },
+      buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
+        player[this.layer].points = player[this.layer].points.sub(this.cost());
+        player[this.layer].SuperchargedTetra =
+          player[this.layer].SuperchargedTetra.add(1);
+        setBuyableAmount(
+          this.layer,
+          this.id,
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
+        );
+      },
+      style: {
+        "font-size": "15px",
+      },
+    },
+    24: {
+      cost(x) {
+        return new Decimal(75).mul(player.vo.OmegaVolt.plus(1));
+      },
+      title: "Omega Volt",
+      display() {
+        return (
+          "Buy Omega Volts to improve volt gain per lightning strike | Volt cost: " +
+          format(this.cost()) +
+          " | Currently: " +
+          format(this.effect()) +
+          "x"
+        );
+      },
+      effect() {
+        return Decimal.log(player.vo.OmegaVolt.plus(1), 1.1);
+      },
+      canAfford() {
+        return player[this.layer].points.gte(this.cost());
+      },
+      unlocked() {
+        return player.vo.SuperchargedTetra.gte(1);
+      },
+      buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
+        player[this.layer].points = player[this.layer].points.sub(this.cost());
+        player[this.layer].OmegaVolt = player[this.layer].OmegaVolt.add(1);
+        setBuyableAmount(
+          this.layer,
+          this.id,
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
+        );
+      },
+      style: {
+        "font-size": "15px",
+      },
+    },
+    31: {
+      cost(x) {
+        return new Decimal(1500).mul(player.vo.transistors.mul(2).plus(1));
+      },
+      title: "Transistor",
+      display() {
+        return (
+          "Buy Transistors to improve volt gain per lightning strike | Volt cost: " +
+          format(this.cost()) +
+          " | Currently: " +
+          format(this.effect()) +
+          "x"
+        );
+      },
+      effect() {
+        return Decimal.log(player.vo.transistors.plus(1), 1.07);
+      },
+      canAfford() {
+        return player[this.layer].points.gte(this.cost());
+      },
+      unlocked() {
+        return hasMilestone("co", 5) && player.vo.OmegaVolt.gte(1);
+      },
+      buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
+        player[this.layer].points = player[this.layer].points.sub(this.cost());
+        player[this.layer].transistors = player[this.layer].transistors.add(1);
+        setBuyableAmount(
+          this.layer,
+          this.id,
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
+        );
+      },
+      style: {
+        "font-size": "15px",
+      },
+    },
+    32: {
+      cost(x) {
+        return new Decimal(275000).mul(player.vo.dataStructure.mul(2).plus(1));
+      },
+      title: "Data Structures",
+      display() {
+        return (
+          "Buy Data Structures to improve volt gain per lightning strike | Volt cost: " +
+          format(this.cost()) +
+          " | Currently: " +
+          format(this.effect()) +
+          "x"
+        );
+      },
+      effect() {
+        return Decimal.log(player.vo.dataStructure.plus(1), 1.03);
+      },
+      canAfford() {
+        return player[this.layer].points.gte(this.cost());
+      },
+      unlocked() {
+        return hasMilestone("co", 5) && player.vo.transistors.gte(1);
+      },
+      buy() {
+        let multiplier = new Decimal(1);
+        if (player.vo.buy10) {
+          multiplier = new Decimal(10);
+        }
+        player[this.layer].points = player[this.layer].points.sub(this.cost());
+        player[this.layer].dataStructure =
+          player[this.layer].dataStructure.add(1);
+        setBuyableAmount(
+          this.layer,
+          this.id,
+          getBuyableAmount(this.layer, this.id).add(
+            new Decimal(1).mul(multiplier),
+          ),
+        );
+      },
+      style: {
+        "font-size": "15px",
       },
     },
   },
@@ -295,16 +694,49 @@ addLayer("vo", {
         "font-size": "25px",
       },
     },
+    12: {
+      title: "Amp Up",
+      description: "Autobuy Buyables",
+      cost: new Decimal(5e9),
+      style: {
+        width: "250px",
+        height: "250px",
+        "font-size": "25px",
+      },
+      unlocked() {
+        return player.vo.points.gte(1e9);
+      },
+      onPurchase() {
+        player.vo.canBuyMax = true;
+        player.vo.autoBuy = true;
+      },
+    },
+    13: {
+      title: "Anode",
+      description: "Buy 10 at once for buyables",
+      cost: new Decimal(5e10),
+      style: {
+        width: "250px",
+        height: "250px",
+        "font-size": "25px",
+      },
+      unlocked() {
+        return player.vo.points.gte(1e10);
+      },
+      onPurchase() {
+        player.vo.buy10 = true;
+      },
+    },
   },
   tabFormat: {
     "The Voltaic Sector": {
       content: [
         [
-          "main-display",
+          "display-text",
           function () {
-            return "main-display";
+            return "You have " + format(player.vo.points) + " volts";
           },
-          { "font-family": "Times New Roman" },
+          { "font-size": "40px", "font-family": "Times New Roman" },
         ],
         "blank",
         [
@@ -426,6 +858,152 @@ addLayer("vo", {
                 : null;
             },
           ],
+        ],
+        [
+          "row",
+          [
+            function () {
+              return player.vo.HVPole.gte(1)
+                ? [
+                    "display-text",
+                    "You have " +
+                      format(player.vo.HVPole) +
+                      " High-Voltage Poles",
+                    {
+                      "font-size": "25px",
+                      display: "inline-block",
+                      color: "#dfdfdf",
+                      border: "2px dashed #ffffff",
+                      width: "400px",
+                      height: "57px",
+                      "background-image":
+                        "linear-gradient(90deg,rgba(247, 168, 66, 0.44) 0%, rgba(255, 219, 13, 0.45) 50%, rgba(216, 146, 41, 0.45) 100%)",
+                      "font-family": "Times New Roman",
+                    },
+                  ]
+                : null;
+            },
+            function () {
+              return player.vo.PTiles.gte(1)
+                ? [
+                    "display-text",
+                    "You have " +
+                      format(player.vo.PTiles) +
+                      " Piezoelectric Tiles",
+                    {
+                      "font-size": "25px",
+                      display: "inline-block",
+                      color: "#dfdfdf",
+                      border: "2px dashed #ffffff",
+                      width: "400px",
+                      height: "57px",
+                      "background-image":
+                        "linear-gradient(90deg,rgba(136, 117, 92, 0.44) 0%, rgba(114, 49, 49, 0.45) 50%, rgba(83, 69, 47, 0.45) 100%)",
+                      "font-family": "Times New Roman",
+                    },
+                  ]
+                : null;
+            },
+          ],
+        ],
+        [
+          "row",
+          [
+            function () {
+              return player.vo.SuperchargedTetra.gte(1)
+                ? [
+                    "display-text",
+                    "You have " +
+                      format(player.vo.SuperchargedTetra) +
+                      " Supercharged Tetras",
+                    {
+                      "font-size": "25px",
+                      display: "inline-block",
+                      color: "#dfdfdf",
+                      border: "2px dashed #ffffff",
+                      width: "400px",
+                      height: "57px",
+                      "background-image":
+                        "linear-gradient(90deg,rgba(63, 110, 141, 0.44) 0%, rgba(74, 192, 196, 0.45) 50%, rgba(67, 110, 146, 0.45) 100%)",
+                      "font-family": "Times New Roman",
+                    },
+                  ]
+                : null;
+            },
+            function () {
+              return player.vo.OmegaVolt.gte(1)
+                ? [
+                    "display-text",
+                    "You have " + format(player.vo.OmegaVolt) + " Omega Volts",
+                    {
+                      "font-size": "25px",
+                      display: "inline-block",
+                      color: "#dfdfdf",
+                      border: "2px dashed #ffffff",
+                      width: "400px",
+                      height: "57px",
+                      "background-image":
+                        "linear-gradient(90deg,rgba(199, 184, 49, 0.44) 0%, rgba(200, 211, 44, 0.45) 50%, rgba(187, 149, 23, 0.45) 100%)",
+                      "font-family": "Times New Roman",
+                    },
+                  ]
+                : null;
+            },
+          ],
+        ],
+        ,
+        [
+          "row",
+          [
+            function () {
+              return player.vo.transistors.gte(1)
+                ? [
+                    "display-text",
+                    "You have " +
+                      format(player.vo.transistors) +
+                      " Transistors",
+                    {
+                      "font-size": "25px",
+                      display: "inline-block",
+                      color: "#dfdfdf",
+                      border: "2px dashed #ffffff",
+                      width: "400px",
+                      height: "57px",
+                      "background-image":
+                        "linear-gradient(90deg,rgba(177, 165, 61, 0.44) 0%, rgba(232, 241, 95, 0.45) 50%, rgba(84, 87, 41, 0.45) 100%)",
+                      "font-family": "Times New Roman",
+                    },
+                  ]
+                : null;
+            },
+            function () {
+              return player.vo.dataStructure.gte(1)
+                ? [
+                    "display-text",
+                    "You have " +
+                      format(player.vo.dataStructure) +
+                      " Data Structures",
+                    {
+                      "font-size": "25px",
+                      display: "inline-block",
+                      color: "#dfdfdf",
+                      border: "2px dashed #ffffff",
+                      width: "400px",
+                      height: "57px",
+                      "background-image":
+                        "linear-gradient(90deg,rgba(112, 102, 7, 0.44) 0%, rgba(21, 160, 137, 0.45) 50%, rgba(37, 199, 164, 0.45) 100%)",
+                      "font-family": "Times New Roman",
+                    },
+                  ]
+                : null;
+            },
+          ],
+        ],
+        [
+          "toggle",
+          function () {
+            if (hasUpgrade("vo", 12)) return ["vo", "autoBuy"];
+          },
         ],
         "blank",
         "blank",

@@ -817,5 +817,20 @@ addLayer("ach", {
         animation: "spin 5s linear infinite",
       },
     },
+    102: {
+      name: "The Emergent Era",
+      done() {
+        return player.co.points.gte(1);
+      },
+      tooltip: "The dawn of technology",
+      onComplete() {
+        player[this.layer].points = player[this.layer].points.add(1);
+      },
+      style: {
+        width: "125px",
+        height: "125px",
+        animation: "spin 5s linear infinite",
+      },
+    },
   },
 });

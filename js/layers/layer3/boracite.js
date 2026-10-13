@@ -292,13 +292,7 @@ addLayer("b", {
         return player.b.points.gte(3);
       },
     },
-    3: {
-      requirementDescription: "4 Boracite",
-      effectDescription: "Unlock an Agate craftable",
-      done() {
-        return player.b.points.gte(4);
-      },
-    },
+
     4: {
       requirementDescription: "7 Boracite",
       effectDescription: "Unlock the Geometric Dome Geode!",

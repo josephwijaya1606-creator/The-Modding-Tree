@@ -64,16 +64,16 @@ D) Frost arz may not be unlocked properly - remember to fix this especially
 
 // Set your version in num and name
 let VERSION = {
-  num: "0.1.1",
-  name: "Sine-Cosine Duality",
+  num: "0.2",
+  name: "The Emergent Era",
 };
 
 let changelog = `<h1>Changelog:</h1><br>
-	<h3>v0.1.1</h3><br>
-		- Sine-Cosine duality.<br>
-		- Waves.;
-    - Bossfights
-    - Subcurrency reworks + new Volt buyable.`;
+	<h3>v0.2</h3><br>
+		- Boss fights.<br>
+		- Volts buyables.;
+    - Computers
+    `;
 
 let winText = `Congratulations! You have reached the end and beaten this game, for now...`;
 
@@ -204,6 +204,8 @@ function getPointGen() {
     gain = gain.times(player.sm.starglassFunction());
   if (player.nm.uWaste.gte(1e9)) gain = gain.times(new Decimal(-1));
   if (player.nm.pWaste.gte(1e8)) gain = gain.times(new Decimal(-1));
+  if (player.co.points.gte(1))
+    gain = gain.times(player.co.computerMultiplier());
   return gain;
 }
 
@@ -230,11 +232,11 @@ function addedPlayerData() {
 }
 
 // Display extra things at the top of the page
-var displayThings = ["Current endgame: 100K Volts"];
+var displayThings = ["Current endgame: 15 Computers"];
 
 // Determines when the game "ends"
 function isEndgame() {
-  return player.vo.points.gte(new Decimal(100000));
+  return player.co.points.gte(new Decimal(15));
 }
 
 function showText(text) {

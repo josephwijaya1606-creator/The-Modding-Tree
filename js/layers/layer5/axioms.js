@@ -45,7 +45,11 @@ addLayer("ax", {
       layerDataReset("ax", keep);
     }
   },
-  update() {},
+  update() {
+    if (hasMilestone("co", 2)) {
+      player.ax.points = player.ax.points.add(0.01);
+    }
+  },
 
   exponent: 0.5, // Prestige currency exponent
   gainMult() {
@@ -67,6 +71,10 @@ addLayer("ax", {
              `;
       },
     },
+  },
+  passiveGeneration() {
+    if (hasMilestone("co", 2)) return 0.1;
+    else return 0;
   },
   row: 4, // Row the layer is in on the tree (0 is the first row)
   branches: ["n", "sm", "d"],

@@ -37,6 +37,8 @@ addLayer("n", {
       savedBoracite: new Decimal(0),
       savedCosmicDust: new Decimal(0),
       timer2: 0,
+
+      snowstormEnabled: false,
     };
   },
   color() {
@@ -90,38 +92,40 @@ addLayer("n", {
     }
   },
   update() {
-    player.n.timer2++;
-    if (player.n.timer2 > 100) {
-      updateMusicDisplay();
-      player.n.timer2 = 0;
-    }
-    if (player.n.unlocked) {
-      if (player.n.timer > 0) {
-        player.n.timer -= 1;
+    if (player.n.snowstormEnabled) {
+      player.n.timer2++;
+      if (player.n.timer2 > 100) {
+        updateMusicDisplay();
+        player.n.timer2 = 0;
       }
-      if (player.n.timer <= 0) {
-        player.n.timer = Math.floor(Math.random() * 3000);
-        if (player.n.timer <= 120) {
-          player.n.timer = 120;
+      if (player.n.unlocked) {
+        if (player.n.timer > 0) {
+          player.n.timer -= 1;
         }
-        player.n.random = Math.floor(Math.random() * 400);
-        if (player.n.random <= 60) {
-          player.n.random = 60;
+        if (player.n.timer <= 0) {
+          player.n.timer = Math.floor(Math.random() * 3000);
+          if (player.n.timer <= 120) {
+            player.n.timer = 120;
+          }
+          player.n.random = Math.floor(Math.random() * 400);
+          if (player.n.random <= 60) {
+            player.n.random = 60;
+          }
+          player.n.snowStorm = true;
         }
-        player.n.snowStorm = true;
+        if (player.n.snowStorm) {
+          player.n.random -= 1;
+          player.n.snowflakeTimer += 0.1;
+          if (player.n.random <= 0) {
+            player.n.snowStorm = false;
+          }
+          if (player.n.snowflakeTimer > 0.5) {
+            makeShinies(snowflake.shiny(), 1);
+            player.n.snowflakeTimer = 0;
+          }
+        }
       }
-      if (player.n.snowStorm) {
-        player.n.random -= 1;
-        player.n.snowflakeTimer += 0.1;
-        if (player.n.random <= 0) {
-          player.n.snowStorm = false;
-        }
-        if (player.n.snowflakeTimer > 0.5) {
-          makeShinies(snowflake.shiny(), 1);
-          player.n.snowflakeTimer = 0;
-        }
-      }
-    }
+    } else return null;
     if (player.art.godlyTherm.gte(1)) {
       player[this.layer].fragments = player[this.layer].fragments.add(
         new Decimal(1).mul(player[this.layer].fragMultiplier()),
@@ -483,6 +487,7 @@ addLayer("n", {
         "blank",
         ["infobox", "lore"],
         ["bar", "bigBar"],
+        ["toggle", ["n", "snowstormEnabled"]],
         [
           "display-text",
           function () {

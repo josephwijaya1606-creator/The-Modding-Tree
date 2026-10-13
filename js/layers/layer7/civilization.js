@@ -20,7 +20,7 @@ addLayer("cv", {
       };
     } else return {};
   },
-  requires: new Decimal(100), // Can be a function that takes requirement increases into account
+  requires: new Decimal(1e999), // Can be a function that takes requirement increases into account
   resource: "Civilizations", // Name of prestige currency
   baseResource: "Evolution Points", // Name of resource prestige is based on
   baseAmount() {
@@ -60,6 +60,6 @@ addLayer("cv", {
     },
   ],
   layerShown() {
-    return false;
+    return player.co.unlocked;
   },
 });
