@@ -1,6 +1,6 @@
 addLayer("MiniGame3", {
     name: "MiniGame",
-    symbol: "",
+    symbol: "M3",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -20,8 +20,9 @@ addLayer("MiniGame3", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    tooltip() {return "MiniGame 3"},
+    row: "ghost",
+    layerShown() {return true},
     tabFormat: {
         "Points": {
             embedLayer: "SubPoints",

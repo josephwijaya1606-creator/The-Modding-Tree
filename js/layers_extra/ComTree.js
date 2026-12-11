@@ -1,6 +1,6 @@
 addLayer("ComTree", {
     name: "Community Tree",
-    symbol: "",
+    symbol: "Com",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -20,8 +20,9 @@ addLayer("ComTree", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    tooltip() {return "Community Tree"},
+    row: "ghost",
+    layerShown() {return true},
     tabFormat: {
         "Points": {
             embedLayer: "ComPoints",
@@ -76,8 +77,8 @@ addLayer("ComPoints", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return true},
     infoboxes: {
         1: {
             title: "Info About this layer",
@@ -130,8 +131,8 @@ addLayer("ComPrestige", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return true},
     infoboxes: {
         1: {
             title: "Info About this layer",

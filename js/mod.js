@@ -12,6 +12,8 @@ let modInfo = {
 		"layers_extra/ComTree.js",
 		"layers_extra/MiniGameIII.js",
 		"layers_extra/AlternateStart.js",
+		"layers_extra/EventTwoA.js",
+		"layers_extra/EventTwoB.js",
 		"tree.js",
 	],
 
@@ -22,15 +24,22 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "13.0"
+let value = "14.0"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Exspantion 0",
+	name: "Christmas Time",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 14.0 Christmas Time</h3><br>
+		- Every Day Till Christmas Add 1 more Layer<br>
+		- Did a lot of Changes<br>
+		Like Made Use of The Tree System<br>
+		Learned the LayerDataReset() Function<br>
+		I May have Changed How The Game Renders Skill but it Works<br>
+		<br>
 	<h3>vAlpha 13.0 Exspantion 0</h3><br>
 		- Added More Content<br>
 		- Fixed some bugs<br>

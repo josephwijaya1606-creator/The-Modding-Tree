@@ -1,6 +1,6 @@
 addLayer("MiniGame2", {
     name: "MiniGame",
-    symbol: "",
+    symbol: "M2",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -20,45 +20,17 @@ addLayer("MiniGame2", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
-    tabFormat: {
-        "Points": {
-            embedLayer: "MiniPoints",
-            buttonStyle: {
-                "color": "#00acac",
-                "border": "2px solid #00acac",
-            },
-        },
-        "Milestones": {
-            embedLayer: "MiniStones",
-            buttonStyle: {
-                "color": "#6800ad",
-                "border": "2px solid #6800ad",
-            },
-        },
-        "Super Milestones": {
-            embedLayer: "SuperStones",
-            buttonStyle: {
-                "color": "#a900ca",
-                "border": "2px solid #a900ca",
-            },
-            unlocked() {return hasMilestone('MiniStones', 9)}
-        },
-        "Mega Milestones": {
-            embedLayer: "MegaStones",
-            buttonStyle: {
-                "color": "#f50173",
-                "border": "2px solid #f50173",
-            },
-            unlocked() {return hasMilestone('SuperStones', 9)}
-        },
-    },
+    tooltip() {return "MiniGame 2"},
+    row: "ghost",
+    layerShown() {return true},
+    tabFormat: [["tree", {0: {0: "MiniPoints"}, 1: {0: "MiniStones"}, 2: {0: "SuperStones"}, 3: {0: "MegaStones"}}]],
+    previousTab: "tree-tab",
+    leftTab: true,
 })
 
 addLayer("MiniPoints", {
     name: "Points",
-    symbol: "",
+    symbol: "P",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -264,8 +236,9 @@ addLayer("MiniPoints", {
 
         return Exp
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return true},
+    branches: ["MiniStones"],
     infoboxes: {
         1: {
             title: "Info About this layer",
@@ -290,7 +263,7 @@ addLayer("MiniPoints", {
 
 addLayer("MiniStones", {
     name: "Milestones",
-    symbol: "",
+    symbol: "MS",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -418,9 +391,10 @@ addLayer("MiniStones", {
 
         return Exp
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return true},
     milestonePopups() {return !player['MiniSettings'].Mini2M},
+    branches: ["SuperStones"],
     infoboxes: {
         1: {
             title: "Info About this layer",
@@ -446,9 +420,6 @@ addLayer("MiniStones", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player['MiniPoints'].points) + ' Points' },
-        { "color": "#00acac", "font-size": "24px"}],
         ["display-text",
         function() { return 'You have ' + format(player[this.layer].points) + ' Milestones Points' },
         { "color": "#6800ad", "font-size": "24px"}],
@@ -1801,7 +1772,7 @@ addLayer("MiniStones", {
 
 addLayer("SuperStones", {
     name: "Super MileStones",
-    symbol: "",
+    symbol: "SS",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -1839,9 +1810,10 @@ addLayer("SuperStones", {
 
         return Exp
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasMilestone('MiniStones', 9)},
     milestonePopups() {return !player['MiniSettings'].Mini2M},
+    branches: ["MegaStones"],
     infoboxes: {
         1: {
             title: "Info About this layer",
@@ -1856,12 +1828,6 @@ addLayer("SuperStones", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player['MiniPoints'].points) + ' Points' },
-        { "color": "#00acac", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player['MiniStones'].points) + ' Milestones Points' },
-        { "color": "#6800ad", "font-size": "24px"}],
         ["display-text",
         function() { return 'You have ' + format(player[this.layer].points) + ' Superstones Points' },
         { "color": "#a900ca", "font-size": "24px"}],
@@ -1996,7 +1962,7 @@ addLayer("SuperStones", {
 
 addLayer("MegaStones", {
     name: "Mega MileStones",
-    symbol: "",
+    symbol: "MS",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -2024,8 +1990,8 @@ addLayer("MegaStones", {
 
         return Exp
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasMilestone('SuperStones', 9)},
     milestonePopups() {return !player['MiniSettings'].Mini2M},
     infoboxes: {
         1: {
@@ -2043,15 +2009,6 @@ addLayer("MegaStones", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player['MiniPoints'].points) + ' Points' },
-        { "color": "#00acac", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player['MiniStones'].points) + ' Milestones Points' },
-        { "color": "#6800ad", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player['SuperStones'].points) + ' Superstones Points' },
-        { "color": "#a900ca", "font-size": "24px"}],
         ["display-text",
         function() { return 'You have ' + format(player[this.layer].points) + ' Megastones Points' },
         { "color": "#f50173", "font-size": "24px"}],

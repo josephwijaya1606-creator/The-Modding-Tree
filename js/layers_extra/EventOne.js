@@ -1,6 +1,6 @@
 addLayer("Halloween", {
     name: "Halloween",
-    symbol: "",
+    symbol: "H26",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -8,7 +8,7 @@ addLayer("Halloween", {
     }},
     color: "#c07000",
     requires: new Decimal(1e1000),
-    resource: "Useless Layers",
+    resource: "",
     baseResource: "Pumkins",
     baseAmount() {return player.points},
     type: "normal",
@@ -20,70 +20,17 @@ addLayer("Halloween", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
-    tabFormat: {
-        "Pumkin Layer": {
-            embedLayer: "Pumkin",
-            buttonStyle: {
-                "color": "#c07000",
-                "border": "2px solid #c07000",
-            },
-        },
-        "Jack o' Lanterns Layer": {
-            embedLayer: "JoL",
-            buttonStyle: {
-                "color": "#ffbd60",
-                "border": "2px solid #ffbd60",
-            },
-            unlocked() {return hasUpgrade('Pumkin', 24) || hasMilestone('JoL', 0)},
-        },
-        "Trick or Treaters Layer": {
-            embedLayer: "ToT",
-            buttonStyle: {
-                "color": "#c0c0c0",
-                "border": "2px solid #c0c0c0",
-            },
-            unlocked() {return hasUpgrade('Pumkin', 43) || hasMilestone('ToT', 0)},
-        },
-        "Halloween Level": {
-            embedLayer: "HalloweenLevel",
-            buttonStyle: {
-                "color": "#96b609",
-                "border": "2px solid #96b609",
-            },
-            unlocked() {return hasMilestone('ToT', 2) || hasMilestone('HalloweenLevel', 0)},
-        },
-        "Witches": {
-            embedLayer: "Witch",
-            buttonStyle: {
-                "color": "#962eeb",
-                "border": "2px solid #962eeb",
-            },
-            unlocked() {return hasMilestone('HalloweenLevel', 1)},
-        },
-        "Candy": {
-            embedLayer: "Candy",
-            buttonStyle: {
-                "color": "#ff0000",
-                "border": "2px solid #ff0000",
-            },
-            unlocked() {return hasMilestone('HalloweenLevel', 3)},
-        },
-        "Halloween Loop": {
-            embedLayer: "HalloweenLoop",
-            buttonStyle: {
-                "color": "#ffffff",
-                "border": "2px solid #ffffff",
-            },
-            unlocked() {return hasMilestone('HalloweenLevel', 4) || hasMilestone('HalloweenLoop', 0)},
-        },
-    },
+    tooltip() {return "Halloween 2026 (Ended)"},
+    row: "ghost",
+    layerShown() {return true},
+    tabFormat: [["tree", {0: {0: "Pumkin"}, 1: {0: "JoL"}, 2: {0: "ToT"}, 3: {0: "Witch", 1: "HalloweenLevel", 2: "Candy"}, 4: {0: "HalloweenLoop"}}]],
+    previousTab: "tree-tab",
+    leftTab: true,
 })
 
 addLayer("Pumkin", {
     name: "Pumkin",
-    symbol: "",
+    symbol: "P",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -190,8 +137,9 @@ addLayer("Pumkin", {
 
         return Exp
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return true},
+    branches: ["JoL"],
     passiveGeneration() {
         let Gen = new Decimal(0.01)
 
@@ -484,7 +432,7 @@ addLayer("Pumkin", {
 
 addLayer("JoL", {
     name: "JoL",
-    symbol: "",
+    symbol: "JoL",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -563,8 +511,9 @@ addLayer("JoL", {
 
         return Exp
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasUpgrade('Pumkin', 24) || hasMilestone('JoL', 0)},
+    branches: ["ToT"],
     passiveGeneration() {
         let Gen = new Decimal(0)
 
@@ -595,9 +544,6 @@ addLayer("JoL", {
         "Upgrades": {
             content: [
                 ["display-text",
-                function() { return 'You have ' + format(player['Pumkin'].points) + ' Pumkins' },
-                { "color": "orange", "font-size": "24px" }],
-                ["display-text",
                 function() { return 'You have ' + format(player[this.layer].points) + " Jack o' Lanterns" },
                 { "color": "#ffbd60", "font-size": "24px" }],
                 "blank",
@@ -610,9 +556,6 @@ addLayer("JoL", {
         },
         "Milestones": {
             content: [
-                ["display-text",
-                function() { return 'You have ' + format(player['Pumkin'].points) + ' Pumkins' },
-                { "color": "orange", "font-size": "24px" }],
                 ["display-text",
                 function() { return 'You have ' + format(player[this.layer].points) + " Jack o' Lanterns" },
                 { "color": "#ffbd60", "font-size": "24px" }],
@@ -813,7 +756,7 @@ addLayer("JoL", {
 
 addLayer("ToT", {
     name: "ToT",
-    symbol: "",
+    symbol: "ToT",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -861,8 +804,8 @@ addLayer("ToT", {
 
         return Exp
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasUpgrade('Pumkin', 43) || hasMilestone('ToT', 0)},
     passiveGeneration() {
         let Gen = new Decimal(0)
 
@@ -893,12 +836,6 @@ addLayer("ToT", {
         "Upgrades": {
             content: [
                 ["display-text",
-                function() { return 'You have ' + format(player['Pumkin'].points) + ' Pumkins' },
-                { "color": "orange", "font-size": "24px" }],
-                ["display-text",
-                function() { return 'You have ' + format(player['JoL'].points) + " Jack o' Lanterns" },
-                { "color": "#ffbd60", "font-size": "24px" }],
-                ["display-text",
                 function() { return 'You have ' + format(player[this.layer].points) + " Trick or Treaters" },
                 { "color": "white", "font-size": "24px" }],
                 "blank",
@@ -911,12 +848,6 @@ addLayer("ToT", {
         },
         "Milestones": {
             content: [
-                ["display-text",
-                function() { return 'You have ' + format(player['Pumkin'].points) + ' Pumkins' },
-                { "color": "orange", "font-size": "24px" }],
-                ["display-text",
-                function() { return 'You have ' + format(player['JoL'].points) + " Jack o' Lanterns" },
-                { "color": "#ffbd60", "font-size": "24px" }],
                 ["display-text",
                 function() { return 'You have ' + format(player[this.layer].points) + " Trick or Treaters" },
                 { "color": "white", "font-size": "24px" }],
@@ -1142,7 +1073,7 @@ addLayer("ToT", {
 
 addLayer("HalloweenLevel", {
     name: "Halloween Level",
-    symbol: "",
+    symbol: "HLV",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -1174,8 +1105,9 @@ addLayer("HalloweenLevel", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasMilestone('ToT', 2) || hasMilestone('HalloweenLevel', 0)},
+    branches: ["ToT", "Witch", "Candy"],
     resetsNothing: true,
     resetDescription: "Reset All Halloween For ",
     onPrestige(gain) {
@@ -1193,15 +1125,6 @@ addLayer("HalloweenLevel", {
     },
     autoPrestige() {return hasMilestone('HalloweenLoop', 5)},
     tabFormat: [
-        ["display-text",
-        function() { return 'You have ' + format(player['Pumkin'].points) + ' Pumkins' },
-        { "color": "orange", "font-size": "24px" }],
-        ["display-text",
-        function() { return 'You have ' + format(player['JoL'].points) + " Jack o' Lanterns" },
-        { "color": "#ffbd60", "font-size": "24px" }],
-        ["display-text",
-        function() { return 'You have ' + format(player['ToT'].points) + ' Trick or Treaters' },
-        { "color": "white", "font-size": "24px" }],
         ["display-text",
         function() { return 'You are at Halloween Level ' + format(player[this.layer].points) },
         { "color": "green", "font-size": "24px" }],
@@ -1247,7 +1170,7 @@ addLayer("HalloweenLevel", {
 
 addLayer("Witch", {
     name: "Witch",
-    symbol: "",
+    symbol: "W",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -1282,8 +1205,8 @@ addLayer("Witch", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasMilestone('HalloweenLevel', 1)},
     onPrestige(gain) {
         player['Pumkin'].upgrades = []
         if(!hasMilestone('HalloweenLoop', 4)) player['Pumkin'].milestones = []
@@ -1318,18 +1241,6 @@ addLayer("Witch", {
         "Effects": {
             content: [
                 ["display-text",
-                    function() { return 'You have ' + format(player['Pumkin'].points) + ' Pumkins' },
-                    { "color": "orange", "font-size": "24px" }],
-                ["display-text",
-                    function() { return 'You have ' + format(player['JoL'].points) + " Jack o' Lanterns" },
-                    { "color": "#ffbd60", "font-size": "24px" }],
-                ["display-text",
-                    function() { return 'You have ' + format(player['ToT'].points) + ' Trick or Treaters' },
-                    { "color": "white", "font-size": "24px" }],
-                ["display-text",
-                    function() { return 'You are at Halloween Level ' + format(player['HalloweenLevel'].points) },
-                    { "color": "green", "font-size": "24px" }],
-                ["display-text",
                     function() { return 'You have ' + format(player[this.layer].points) + ' Witches' },
                     { "color": "purple", "font-size": "24px" }],
                 ["display-text",
@@ -1345,18 +1256,6 @@ addLayer("Witch", {
         },
         "Milestones": {
             content: [
-                ["display-text",
-                    function() { return 'You have ' + format(player['Pumkin'].points) + ' Pumkins' },
-                    { "color": "orange", "font-size": "24px" }],
-                ["display-text",
-                    function() { return 'You have ' + format(player['JoL'].points) + " Jack o' Lanterns" },
-                    { "color": "#ffbd60", "font-size": "24px" }],
-                ["display-text",
-                    function() { return 'You have ' + format(player['ToT'].points) + ' Trick or Treaters' },
-                    { "color": "white", "font-size": "24px" }],
-                ["display-text",
-                    function() { return 'You are at Halloween Level ' + format(player['HalloweenLevel'].points) },
-                    { "color": "green", "font-size": "24px" }],
                 ["display-text",
                     function() { return 'You have ' + format(player[this.layer].points) + ' Witches' },
                     { "color": "purple", "font-size": "24px" }],
@@ -1563,7 +1462,7 @@ addLayer("Witch", {
 
 addLayer("Candy", {
     name: "Candy",
-    symbol: "",
+    symbol: "C",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -1732,8 +1631,8 @@ addLayer("Candy", {
 
         return mult
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasMilestone('HalloweenLevel', 3)},
     tabFormat: {
         "Candy": {
             content: [
@@ -2466,7 +2365,7 @@ addLayer("Candy", {
 
 addLayer("HalloweenLoop", {
     name: "Halloween Loops",
-    symbol: "",
+    symbol: "Loop",
     position: 1,
     startData() { return {
         unlocked: true,
@@ -2489,8 +2388,9 @@ addLayer("HalloweenLoop", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasMilestone('HalloweenLevel', 4) || hasMilestone('HalloweenLoop', 0)},
+    branches: ["Witch", "HalloweenLevel", "Candy"],
     resetsNothing: true,
     resetDescription: "Reset All Halloween For ",
     onPrestige(gain) {

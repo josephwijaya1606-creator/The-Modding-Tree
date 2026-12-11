@@ -1,6 +1,6 @@
 addLayer("AltGame", {
     name: "Alternate Game",
-    symbol: "",
+    symbol: "Alt",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -20,8 +20,9 @@ addLayer("AltGame", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    tooltip() {return "Alternate Game"},
+    row: "ghost",
+    layerShown() {return true},
     tabFormat: {
         "Main": {
             embedLayer: "AltMain",

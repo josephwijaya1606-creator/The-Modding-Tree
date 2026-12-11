@@ -53,28 +53,28 @@ addLayer("MSLRM", {
 
         if(getBuyableAmount(this.layer, 11).gte(1)) gain = new Decimal(0.001);
 
-        if(getBuyableAmount(this.layer, 21).gte(1)) mult = mult.times(buyableEffect(this.layer, 21));
-        if(getBuyableAmount(this.layer, 31).gte(1)) mult = mult.times(buyableEffect(this.layer, 31));
-        if(getBuyableAmount(this.layer, 41).gte(1)) mult = mult.times(buyableEffect(this.layer, 41));
-        if(getBuyableAmount(this.layer, 42).gte(1)) mult = mult.times(buyableEffect(this.layer, 42));
-        if(getBuyableAmount(this.layer, 51).gte(1)) mult = mult.times(buyableEffect(this.layer, 51));
-        if(getBuyableAmount(this.layer, 52).gte(1)) mult = mult.times(player[this.layer].timeEffectb);
-        if(getBuyableAmount(this.layer, 61).gte(1)) mult = mult.times(buyableEffect(this.layer, 61));
-        if(getBuyableAmount(this.layer, 71).gte(1)) mult = mult.times(buyableEffect(this.layer, 71));
-        if(getBuyableAmount(this.layer, 91).gte(1)) mult = mult.times(buyableEffect(this.layer, 91));
-        if(getBuyableAmount(this.layer, 101).gte(1)) mult = mult.times(buyableEffect(this.layer, 101));
-        if(getBuyableAmount(this.layer, 102).gte(1)) mult = mult.times(buyableEffect(this.layer, 102));
-        if(getBuyableAmount(this.layer, 111).gte(1)) mult = mult.times(buyableEffect(this.layer, 111));
-        if(getBuyableAmount(this.layer, 121).gte(1)) mult = mult.times(buyableEffect(this.layer, 121));
-        if(getBuyableAmount('WSMRM', 21).gte(1)) mult = mult.times(buyableEffect('WSMRM', 21));
-        if(getBuyableAmount('WSMRM', 31).gte(1)) mult = mult.times(buyableEffect('WSMRM', 31));
-        if(getBuyableAmount('DNTRM', 31).gte(1)) mult = mult.times(buyableEffect('DNTRM', 31));
-        if(getBuyableAmount('WSMRM', 41).gte(1)) mult = mult.times(buyableEffect('WSMRM', 41));
-        if(getBuyableAmount('WSMRM', 51).gte(1)) mult = mult.times(buyableEffect('WSMRM', 51));
-	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
-	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
-	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
-	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61));
+        if(getBuyableAmount(this.layer, 21).gte(1)) gain = gain.times(buyableEffect(this.layer, 21));
+        if(getBuyableAmount(this.layer, 31).gte(1)) gain = gain.times(buyableEffect(this.layer, 31));
+        if(getBuyableAmount(this.layer, 41).gte(1)) gain = gain.times(buyableEffect(this.layer, 41));
+        if(getBuyableAmount(this.layer, 42).gte(1)) gain = gain.times(buyableEffect(this.layer, 42));
+        if(getBuyableAmount(this.layer, 51).gte(1)) gain = gain.times(buyableEffect(this.layer, 51));
+        if(getBuyableAmount(this.layer, 52).gte(1)) gain = gain.times(player[this.layer].timeEffectb);
+        if(getBuyableAmount(this.layer, 61).gte(1)) gain = gain.times(buyableEffect(this.layer, 61));
+        if(getBuyableAmount(this.layer, 71).gte(1)) gain = gain.times(buyableEffect(this.layer, 71));
+        if(getBuyableAmount(this.layer, 91).gte(1)) gain = gain.times(buyableEffect(this.layer, 91));
+        if(getBuyableAmount(this.layer, 101).gte(1)) gain = gain.times(buyableEffect(this.layer, 101));
+        if(getBuyableAmount(this.layer, 102).gte(1)) gain = gain.times(buyableEffect(this.layer, 102));
+        if(getBuyableAmount(this.layer, 111).gte(1)) gain = gain.times(buyableEffect(this.layer, 111));
+        if(getBuyableAmount(this.layer, 121).gte(1)) gain = gain.times(buyableEffect(this.layer, 121));
+        if(getBuyableAmount('WSMRM', 21).gte(1)) gain = gain.times(buyableEffect('WSMRM', 21));
+        if(getBuyableAmount('WSMRM', 31).gte(1)) gain = gain.times(buyableEffect('WSMRM', 31));
+        if(getBuyableAmount('DNTRM', 31).gte(1)) gain = gain.times(buyableEffect('DNTRM', 31));
+        if(getBuyableAmount('WSMRM', 41).gte(1)) gain = gain.times(buyableEffect('WSMRM', 41));
+        if(getBuyableAmount('WSMRM', 51).gte(1)) gain = gain.times(buyableEffect('WSMRM', 51));
+	    if(getBuyableAmount('JARRM', 11).gte(1)) gain = gain.times(buyableEffect('JARRM', 11));
+	    if(getBuyableAmount('JARRM', 21).gte(1)) gain = gain.times(buyableEffect('JARRM', 21));
+	    if(getBuyableAmount('JARRM', 31).gte(1)) gain = gain.times(buyableEffect('JARRM', 31));
+	    if(getBuyableAmount('JARRM', 61).gte(1)) gain = gain.times(buyableEffect('JARRM', 61));
 
         let exp = new Decimal(1);
 

@@ -1,6 +1,6 @@
 addLayer("MiniGame1", {
     name: "MiniGame",
-    symbol: "",
+    symbol: "M1",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -20,8 +20,9 @@ addLayer("MiniGame1", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    tooltip() {return "MiniGame 1"},
+    row: "ghost",
+    layerShown() {return true},
     tabFormat: {
         "Island 1": {
             embedLayer: "Island1",
@@ -44,7 +45,7 @@ addLayer("MiniGame1", {
                 "color": "#8fff85",
                 "border": "2px solid #8fff85",
             },
-            unlocked() {return hasUpgrade('Island2a', 25)}
+            unlocked() {return hasUpgrade('Island2a', 25)},
         },
         "Research": {
             embedLayer: "Research",
@@ -52,7 +53,7 @@ addLayer("MiniGame1", {
                 "color": "#00ffff",
                 "border": "2px solid #00ffff",
             },
-            unlocked() {return hasUpgrade('Island3f', 25) || hasMilestone('Research', 0) || hasMilestone('Prestige', 0)}
+            unlocked() {return hasUpgrade('Island3f', 25) || hasMilestone('Research', 0) || hasMilestone('Prestige', 0)},
         },
         "Prestige": {
             embedLayer: "Prestige",
@@ -60,14 +61,17 @@ addLayer("MiniGame1", {
                 "color": "#ffff92",
                 "border": "2px solid #ffff92",
             },
-            unlocked() {return hasUpgrade('Research', 71) || hasMilestone('Prestige', 0)}
+            unlocked() {return hasUpgrade('Research', 71) || hasMilestone('Prestige', 0)},
         },
     },
+    tabFormat: [["tree", {0: {0: "Island1", 1: "Island2", 2: "Island3"}, 1: {0: "Research"}, 2: {0: "Prestige"}}]],
+    previousTab: "tree-tab",
+    leftTab: true,
 })
 
 addLayer("Island1", {
     name: "Island 1",
-    symbol: "",
+    symbol: "Is1",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -163,8 +167,9 @@ addLayer("Island1", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return true},
+    branches: ["Island2", "Research"],
     infoboxes: {
         1: {
             title: "Info About this layer",
@@ -293,7 +298,7 @@ addLayer("Island1", {
 
 addLayer("Island2", {
     name: "Island 2",
-    symbol: "",
+    symbol: "Is2",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -313,8 +318,10 @@ addLayer("Island2", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasUpgrade('Island1', 22)},
+    tooltip() {return format(player['Island2b'].points) + " Money"},
+    branches: ["Island3", "Research"],
     tabFormat: {
         "Area 1": {
             embedLayer: "Island2a",
@@ -366,9 +373,6 @@ addLayer("Island2a", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
         "blank",
         "blank",
         "upgrades",
@@ -643,9 +647,6 @@ addLayer("Island2b", {
     tabFormat: [
         ["infobox", 1],
         ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
         function() { return 'You have ' + format(player[this.layer].points) + ' Money' },
         { "color": "lime", "font-size": "24px"}],
         "resource-display",
@@ -904,7 +905,7 @@ addLayer("Island2b", {
 
 addLayer("Island3", {
     name: "Island 3",
-    symbol: "",
+    symbol: "Is3",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -924,8 +925,10 @@ addLayer("Island3", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasUpgrade('Island2a', 25)},
+    tooltip() {return format(player['Island3d'].points) + " Moners"},
+    branches: ["Research"],
     tabFormat: {
         "Area 1": {
             embedLayer: "Island3a",
@@ -1009,12 +1012,6 @@ addLayer("Island3a", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-        { "color": "lime", "font-size": "24px"}],
         "blank",
         "blank",
         "buyables",
@@ -1209,12 +1206,6 @@ addLayer("Island3b", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-        { "color": "lime", "font-size": "24px"}],
         "blank",
         "blank",
         "clickables",
@@ -1365,12 +1356,6 @@ addLayer("Island3c", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-        { "color": "lime", "font-size": "24px"}],
         "blank",
         "blank",
         "upgrades",
@@ -1531,15 +1516,6 @@ addLayer("Island3d", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-        { "color": "lime", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player[this.layer].points) + ' Moners' },
-        { "color": "green", "font-size": "24px"}],
         "blank",
         "buyables",
         "blank",
@@ -2089,15 +2065,6 @@ addLayer("Island3e", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-        { "color": "lime", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island3d"].points) + ' Moners' },
-        { "color": "green", "font-size": "24px"}],
         "blank",
         "blank",
         "upgrades",
@@ -2270,15 +2237,6 @@ addLayer("Island3f", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-        { "color": "lime", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island3d"].points) + ' Moners' },
-        { "color": "green", "font-size": "24px"}],
         "blank",
         "blank",
         "upgrades",
@@ -2422,7 +2380,7 @@ addLayer("Island3f", {
 
 addLayer("Research", {
     name: "Research",
-    symbol: "",
+    symbol: "R",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -2468,8 +2426,9 @@ addLayer("Research", {
 
         return auto
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasUpgrade('Island3f', 25) || hasMilestone('Research', 0) || hasMilestone('Prestige', 0)},
+    branches: ["Prestige"],
     infoboxes: {
         1: {
             title: "Info About this layer",
@@ -2511,15 +2470,6 @@ addLayer("Research", {
     },
     tabFormat: [
         ["infobox", 1],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-        { "color": "green", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-        { "color": "lime", "font-size": "24px"}],
-        ["display-text",
-        function() { return 'You have ' + format(player["Island3d"].points) + ' Moners' },
-        { "color": "green", "font-size": "24px"}],
         "blank",
         "main-display", 
         ["prestige-button", "normal"],
@@ -2775,7 +2725,7 @@ addLayer("Research", {
 
 addLayer("Prestige", {
     name: "Prestige",
-    symbol: "",
+    symbol: "P",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -2818,8 +2768,8 @@ addLayer("Prestige", {
 
         return gain
     },
-    row: "side",
-    layerShown() {return false},
+    row: "ghost",
+    layerShown() {return hasUpgrade('Research', 71) || hasMilestone('Prestige', 0)},
     infoboxes: {
         1: {
             title: "Info About this layer",
@@ -2870,18 +2820,6 @@ addLayer("Prestige", {
         "Main": {
             content: [
                 ["infobox", 1],
-                ["display-text",
-                function() { return 'You have ' + format(player["Island1"].points) + ' Sub-Skill' },
-                { "color": "green", "font-size": "24px"}],
-                ["display-text",
-                function() { return 'You have ' + format(player["Island2b"].points) + ' Money' },
-                { "color": "lime", "font-size": "24px"}],
-                ["display-text",
-             function() { return 'You have ' + format(player["Island3d"].points) + ' Moners' },
-                { "color": "green", "font-size": "24px"}],
-                ["display-text",
-                function() { return 'You have ' + format(player["Research"].points) + ' Research' },
-                { "color": "#00ffff", "font-size": "24px"}],
                 "blank",
                 "main-display", 
                 ["prestige-button", "normal"],

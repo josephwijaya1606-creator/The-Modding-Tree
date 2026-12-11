@@ -116,6 +116,7 @@ addLayer("MiniGames", {
             },
         },
     },
+    tabFormat: [["tree", {0: {0: "MiniSettings", 1: "MiniGame1", 2: "MiniGame2", 3: "MiniGame3", 4: "ComTree", 5: "AltGame"}}]],
 })
 
 addLayer("Event", {
@@ -142,20 +143,12 @@ addLayer("Event", {
     },
     row: "side",
     layerShown() {return false},
-    tabFormat: {
-        "Halloween 2026": {
-            embedLayer: "Halloween",
-            buttonStyle: {
-                "color": "#c07000",
-                "border": "2px solid #c07000",
-            },
-        },
-    },
+    tabFormat: [["tree", {0: {0: "Halloween", 1: "Christmasv1", 2: "Christmasv2"}}]],
 })
 
 addLayer("MiniSettings", {
     name: "Minigame Settings",
-    symbol: "",
+    symbol: "MS",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -181,8 +174,9 @@ addLayer("MiniSettings", {
     gainExp() {
         return new Decimal(1)
     },
-    row: "side",
-    layerShown() {return false},
+    tooltip() {return "MiniGame Settings"},
+    row: "ghost",
+    layerShown() {return true},
     tabFormat: [
         ["display-text",
             function() { return 'Each Row is the next Minigame' },
