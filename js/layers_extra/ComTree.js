@@ -31,7 +31,7 @@ addLayer("ComTree", {
                 "border": "2px solid #00acac",
             },
         },
-        "Prestige": {
+        "Breadsticks": {
             embedLayer: "ComPrestige",
             buttonStyle: {
                 "color": "#2afd6a",
@@ -101,8 +101,8 @@ addLayer("ComPoints", {
 })
 
 addLayer("ComPrestige", {
-    name: "Prestige",
-    symbol: "",
+    name: "Breadsticks",
+    symbol: "B",
     position: 0,
     startData() { return {
         unlocked: true,
@@ -136,7 +136,7 @@ addLayer("ComPrestige", {
     infoboxes: {
         1: {
             title: "Info About this layer",
-            body() { return "Community Prestige. If You Want To add Something Reply To RobotLoves', who is GameDev BTW, Comment<br>Top Coments (May Verry) By Next Update Adds What Conntent They Said" },
+            body() { return "Community Breadsticks*. If You Want To add Something Reply To RobotLoves' Comment, who is GameDev BTW<br>Top Coments (May Verry) By Next Update Adds What Conntent They Said" },
         },
     },
     tabFormat: [

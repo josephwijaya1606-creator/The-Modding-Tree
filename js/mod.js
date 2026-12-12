@@ -24,15 +24,27 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.0"
+let value = "14.1"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time",
+	name: "Christmas Time PT. 2",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 14.1 Christmas PT. 2</h3><br>
+		- Added a New Layer<br>
+		- Fixed Names<br>
+		- Fixed Branches<br>
+		- Changed Colors Slightly<br>
+		- Changed the Upgrade Tree slightly<br>
+		- Altered Layer visibility<br>
+		- Finished The First Community Vote (expect the Next Vote after Christmas)<br>
+		- Added Lore<br>
+		- Changed Snow to Practice Time (For the Lore)<br>
+		Have Fun
+		<br>
 	<h3>vAlpha 14.0 Christmas Time</h3><br>
 		- Every Day Till Christmas Add 1 more Layer<br>
 		- Did a lot of Changes<br>
