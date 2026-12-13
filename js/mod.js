@@ -24,15 +24,21 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.1"
+let value = "14.2"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time PT. 2",
+	name: "Christmas Time PT. 3",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 14.2 Christmas PT. 3</h3><br>
+		- Added a New Layer<br>
+		- Make The Community Tree a Tree<br>
+		- Fixed Breadsticks Name<br>
+		Have Fun
+		<br>
 	<h3>vAlpha 14.1 Christmas PT. 2</h3><br>
 		- Added a New Layer<br>
 		- Fixed Names<br>

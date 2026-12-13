@@ -23,47 +23,6 @@ addLayer("MiniGame1", {
     tooltip() {return "MiniGame 1"},
     row: "ghost",
     layerShown() {return true},
-    tabFormat: {
-        "Island 1": {
-            embedLayer: "Island1",
-            buttonStyle: {
-                "color": "#555555",
-                "border": "2px solid #555555",
-            },
-        },
-        "Island 2": {
-            embedLayer: "Island2",
-            buttonStyle: {
-                "color": "#11ca00",
-                "border": "2px solid #11ca00",
-            },
-            unlocked() {return hasUpgrade('Island1', 22)}
-        },
-        "Island 3": {
-            embedLayer: "Island3",
-            buttonStyle: {
-                "color": "#8fff85",
-                "border": "2px solid #8fff85",
-            },
-            unlocked() {return hasUpgrade('Island2a', 25)},
-        },
-        "Research": {
-            embedLayer: "Research",
-            buttonStyle: {
-                "color": "#00ffff",
-                "border": "2px solid #00ffff",
-            },
-            unlocked() {return hasUpgrade('Island3f', 25) || hasMilestone('Research', 0) || hasMilestone('Prestige', 0)},
-        },
-        "Prestige": {
-            embedLayer: "Prestige",
-            buttonStyle: {
-                "color": "#ffff92",
-                "border": "2px solid #ffff92",
-            },
-            unlocked() {return hasUpgrade('Research', 71) || hasMilestone('Prestige', 0)},
-        },
-    },
     tabFormat: [["tree", {0: {0: "Island1", 1: "Island2", 2: "Island3"}, 1: {0: "Research"}, 2: {0: "Prestige"}}]],
     previousTab: "tree-tab",
     leftTab: true,

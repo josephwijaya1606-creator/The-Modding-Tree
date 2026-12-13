@@ -31,9 +31,9 @@ addLayer("Christmasv2", {
         function() { if(player["PTNew"].start) return '(' + format(getResetGain("PTNew").times(1/100)) + '/sec)' },
         { "color": "#ffffff", "font-size": "16px" }],
         ["tree", {0: {0: "PTNew"}}],
-        ["tree", {0: {0: "CD1New"}, 1: {1: "CD2New", 2: "blank"}}],
+        ["tree", {0: {0: "CD1New"}, 1: {1: "CD2New", 2: "CD3New"}}],
         ["display-text",
-        function() { return 'Day 2 ENDGAME: 1e27 Pratice Time' },
+        function() { return 'Day 3 ENDGAME: 1e46 Pratice Time' },
         { "color": "#ededed", "font-size": "24px" }],
     ],
     previousTab: "tree-tab",
@@ -92,14 +92,25 @@ addLayer("PTNew", {
         if(hasUpgrade("CD1New", 1081)) mult = mult.times(11)
         if(hasUpgrade("CD1New", 1082)) mult = mult.times(11)
             
-        if(hasMilestone("CD2New", 0)) mult = mult.times(5)
-        if(hasMilestone("CD2New", 1)) mult = mult.times(1.5)
-        if(hasMilestone("CD2New", 2)) mult = mult.times(2)
-        if(hasMilestone("CD2New", 4)) mult = mult.times(2)
-        if(hasMilestone("CD2New", 8)) mult = mult.times(3)
+        if(hasUpgrade("CD1New", 2011)) mult = mult.times(1.5)
+        if(hasUpgrade("CD1New", 2021)) mult = mult.times(2)
+        if(hasUpgrade("CD1New", 2022)) mult = mult.times(1.1)
+        if(hasUpgrade("CD1New", 2031)) mult = mult.times(upgradeEffect("CD1New", 2031))
+        if(hasUpgrade("CD1New", 2033)) mult = mult.times(upgradeEffect("CD1New", 2033))
+        if(hasUpgrade("CD1New", 2041)) mult = mult.times(10)
+            
+        if(hasMilestone("CD2New", 0) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(5)
+        if(hasMilestone("CD2New", 1) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(1.5)
+        if(hasMilestone("CD2New", 2) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(2)
+        if(hasMilestone("CD2New", 4) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(2)
+        if(hasMilestone("CD2New", 8) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(3)
+
+        if(hasChallenge("CD3New", 21)) mult = mult.times(1e3)
 
         // Exp
         let Exp = new Decimal(1)
+
+        if(inChallenge("CD3New", 11) || inChallenge("CD3New", 21)) Exp = Exp.times(0.5)
 
         // Raw
         let Raw = new Decimal(0)
@@ -191,15 +202,23 @@ addLayer("CD1New", {
         if(hasUpgrade("CD1New", 1081)) mult = mult.times(11)
         if(hasUpgrade("CD1New", 1082)) mult = mult.times(11)
             
-        if(hasMilestone("CD2New", 1)) mult = mult.times(1.5)
-        if(hasMilestone("CD2New", 2)) mult = mult.times(1.5)
-        if(hasMilestone("CD2New", 4)) mult = mult.times(4)
-        if(hasMilestone("CD2New", 6)) mult = mult.times(1.1)
-        if(hasMilestone("CD2New", 8)) mult = mult.times(3)
-        if(hasMilestone("CD2New", 10)) mult = mult.times(5)
+        if(hasUpgrade("CD1New", 2032)) mult = mult.times(upgradeEffect("CD1New", 2032))
+        if(hasUpgrade("CD1New", 2033)) mult = mult.times(upgradeEffect("CD1New", 2033))
+        if(hasUpgrade("CD1New", 2041)) mult = mult.times(10)
+            
+        if(hasMilestone("CD2New", 1) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(1.5)
+        if(hasMilestone("CD2New", 2) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(1.5)
+        if(hasMilestone("CD2New", 4) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(4)
+        if(hasMilestone("CD2New", 6) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(1.1)
+        if(hasMilestone("CD2New", 8) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(3)
+        if(hasMilestone("CD2New", 10) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) mult = mult.times(5)
+
+        if(hasChallenge("CD3New", 21)) mult = mult.times(1e3)
 
         // Exp
         let Exp = new Decimal(1)
+
+        if(inChallenge("CD3New", 11) || inChallenge("CD3New", 21)) Exp = Exp.times(0.5)
 
         // Raw
         let Raw = new Decimal(0)
@@ -213,18 +232,18 @@ addLayer("CD1New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].start},
-    branches: ["CD2New"],
+    branches: ["CD2New", "CD3New"],
     passiveGeneration() {
         let Gen = new Decimal(0)
         
-        if(hasMilestone("CD2New", 6)) Gen = Gen.add(0.01)
-        if(hasMilestone("CD2New", 8)) Gen = Gen.add(0.04)
+        if(hasMilestone("CD2New", 6) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) Gen = Gen.add(0.01)
+        if(hasMilestone("CD2New", 8) && !(inChallenge("CD3New", 12) || inChallenge("CD3New", 21))) Gen = Gen.add(0.04)
 
         return Gen
     },
     resetsNothing: true,
     onPrestige(gain) {
-        let masterKeep = [""]
+        let masterKeep = ["blank"]
 
         let PTKeep = {start: "start"}
 
@@ -287,6 +306,28 @@ addLayer("CD1New", {
                 "blank",
             ],
             unlocked() {return hasMilestone("CD2New", 3)},
+        },
+        "Third Upgrade Tree": {
+            content: [
+                ["infobox", 2],
+                ["display-text",
+                function() { return 'You have ' + format(player[this.layer].points) + ' '+ layers[this.layer].resource },
+                { "color": "#e5ff00", "font-size": "24px" }],
+                ["display-text",
+                function() { return 'Notice this is the New event And May be Rushed or Have Timewalls.' },
+                { "color": "#ededed", "font-size": "24px" }],
+                "blank",
+                "prestige-button",
+                "blank",
+                "blank",
+                ["display-text",
+                function() { return 'Every Upgrade Requires the one Before.' },
+                { "color": "#ededed", "font-size": "16px" }],
+                ["upgrade-tree", {1: {1: 2011}, 2: {1: 2021, 2: 2022}, 3: {1: 2031, 2: 2032, 3: 2033}, 4: {1: 2041}}],
+                "blank",
+                "blank",
+            ],
+            unlocked() {return hasChallenge("CD3New", 11)},
         },
     },
     upgrades: {
@@ -563,7 +604,7 @@ addLayer("CD1New", {
                 return "???"
             },
             description() {
-                if(hasUpgrade(this.layer, 1032)) return "CD1 And Pratice Time Boost Eachother"
+                if(hasUpgrade(this.layer, 1032)) return "Pratice Time And CD1 Boost Eachother"
                 return "Locked"
             },
             effect() {
@@ -901,17 +942,159 @@ addLayer("CD1New", {
         },
         1082: {
             title() {
-                if(hasUpgrade(this.layer, 1066)) return "Big Boost VII #A25"
+                if(hasUpgrade(this.layer, 1071)) return "Big Boost VII #A25"
                 return "???"
             },
             description() {
-                if(hasUpgrade(this.layer, 1072)) return "x11 Pratice Time and CD1 Gains again"
+                if(hasUpgrade(this.layer, 1081)) return "x11 Pratice Time and CD1 Gains again"
                 return "Locked"
             },
             cost: new Decimal(300e30),
             canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
             branches: [1082],
         },
+        2011: {
+            title: "Begining Boost I #B1",
+            description() {
+                return "x1.5 Pratice Time Gain"
+            },
+            cost: new Decimal(1),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            branches: [2021],
+        },
+        2021: {
+            title: "Begining Boost II #B2",
+            description() {
+                if(hasUpgrade(this.layer, 2011)) return "x2 Pratice Time Gain"
+                return "Locked"
+            },
+            cost: new Decimal(1),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            branches: [2022],
+        },
+        2022: {
+            title: "Begining Boost III #B3",
+            description() {
+                if(hasUpgrade(this.layer, 2021)) return "x1.1 Pratice Time Gain"
+                return "Locked"
+            },
+            cost: new Decimal(2),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            branches: [2031],
+        },
+        2031: {
+            title() {
+                if(hasUpgrade(this.layer, 2011)) return "Changing Boost I #B4"
+                return "???"
+            },
+            description() {
+                if(hasUpgrade(this.layer, 2022)) return "CD1 Boosts Pratice Time Gain"
+                return "Locked"
+            },
+            effect() {
+                let Exp = new Decimal(0.1)
+
+                let effect = player[this.layer].points.pow(Exp).add(1)
+
+                let effectPow = new Decimal(1)
+
+                effect = effect.times(effectPow)
+
+                return effect
+            },
+            effectDisplay() {
+                if(hasUpgrade(this.layer, 2022)) return "x" + format(this.effect()) + " Pratice Time Gain"
+                return ""
+            },
+            cost: new Decimal(2),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            branches: [2032],
+        },
+        2032: {
+            title() {
+                if(hasUpgrade(this.layer, 2021)) return "Changing Boost II #B5"
+                return "???"
+            },
+            description() {
+                if(hasUpgrade(this.layer, 2031)) return "Pratice Time Boosts CD1 Gain"
+                return "Locked"
+            },
+            effect() {
+                let Exp = new Decimal(0.1)
+
+                let effect = player["PTNew"].points.pow(Exp).add(1)
+
+                let effectPow = new Decimal(1)
+
+                effect = effect.times(effectPow)
+
+                return effect
+            },
+            effectDisplay() {
+                if(hasUpgrade(this.layer, 2031)) return "x" + format(this.effect()) + " CD1 Gain"
+                return ""
+            },
+            cost: new Decimal(5),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            branches: [2033],
+        },
+        2033: {
+            title() {
+                if(hasUpgrade(this.layer, 2022)) return "Changing Boost III #B6"
+                return "???"
+            },
+            description() {
+                if(hasUpgrade(this.layer, 2032)) return "Pratice Time And CD1 Boost Eachother"
+                return "Locked"
+            },
+            effect() {
+                let Exp = new Decimal(0.1)
+
+                let effect = player["PTNew"].points.add(player["CD1New"].points).pow(Exp).add(1)
+
+                let effectPow = new Decimal(1)
+
+                effect = effect.times(effectPow)
+
+                return effect
+            },
+            effectDisplay() {
+                if(hasUpgrade(this.layer, 2032)) return "x" + format(this.effect()) + " Pratice Time and CD1 Gains"
+                return ""
+            },
+            cost: new Decimal(10),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            branches: [2041],
+        },
+        2041: {
+            title() {
+                if(hasUpgrade(this.layer, 2031)) return "Mega Boost I #B7"
+                return "???"
+            },
+            description() {
+                if(hasUpgrade(this.layer, 2033)) return "x10 Practice Time and CD1"
+                return "Locked"
+            },
+            cost: new Decimal(25),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            branches: [2041],
+        },
+    },
+    automate() {
+        if(hasMilestone("CD2New", 12)) {
+            buyUpgrade(this.layer, 11)
+            buyUpgrade(this.layer, 21)
+            buyUpgrade(this.layer, 22)
+            buyUpgrade(this.layer, 31)
+            buyUpgrade(this.layer, 32)
+            buyUpgrade(this.layer, 33)
+            buyUpgrade(this.layer, 41)
+            buyUpgrade(this.layer, 42)
+            buyUpgrade(this.layer, 43)
+            buyUpgrade(this.layer, 44)
+            buyUpgrade(this.layer, 51)
+            buyUpgrade(this.layer, 61)
+        }
     },
 })
 
@@ -963,17 +1146,15 @@ addLayer("CD2New", {
     },
     resetsNothing: true,
     onPrestige(gain) {
-        let masterKeep = [""]
+        let masterKeep = ["blank"]
 
-        if(hasMilestone(this.layer, 8)) masterKeep = [masterKeep + "upgrades"]
+        if(hasMilestone(this.layer, 8)) masterKeep["upgrades"] = "upgrades"
 
         let PTKeep = {start: "start"}
 
         for (thing in masterKeep) {
 			PTKeep[masterKeep[thing]] = masterKeep[thing]
 	    }
-
-        console.log(PTKeep);
 
         let CD1Keep = {}
 
@@ -1127,6 +1308,166 @@ addLayer("CD2New", {
             },
             done() { return player[this.layer].points.gte(12) },
             unlocked() {return hasMilestone(this.layer, this.id - 1)},
+        },
+        12: {
+            requirementDescription() {
+                return "17 Turtle Dove"
+            },
+            effectDescription() {
+                return 'Autobuy The First Upgrade Tree and /1e22 CD3 Requirement'
+            },
+            done() { return player[this.layer].points.gte(17) && hasChallenge("CD3New", 12) },
+            unlocked() {return hasMilestone(this.layer, this.id - 1) && hasChallenge("CD3New", 12)},
+        },
+        13: {
+            requirementDescription() {
+                return "18 Turtle Dove"
+            },
+            effectDescription() {
+                return 'CD3 Resets Nothing'
+            },
+            done() { return player[this.layer].points.gte(18) && hasChallenge("CD3New", 12) },
+            unlocked() {return hasMilestone(this.layer, this.id - 1) && hasChallenge("CD3New", 12)},
+        },
+    },
+})
+
+addLayer("CD3New", {
+    name: "French hens",
+    symbol: "CD3",
+    position: 1,
+    startData() { return {
+        unlocked: false,
+		points: new Decimal(0),
+    }},
+    color: "#ff0000",
+    requires: new Decimal(1e33),
+    resource: "Frendch hens",
+    baseResource: "CD1",
+    baseAmount() {return player['CD1New'].points},
+    type: "static",
+    exponent: 1,
+    base: 100e18,
+    gainMult() {
+        gain = new Decimal(0)
+
+        // Base
+        let base = new Decimal(1)
+
+        // Mult
+        let mult = new Decimal(1)
+
+        if(hasMilestone("CD2New", 12)) mult = mult.times(100e-24)
+
+        // Exp
+        let Exp = new Decimal(1)
+
+        // Raw
+        let Raw = new Decimal(0)
+
+        gain = base.times(mult).pow(Exp).add(Raw)
+
+        return gain
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    row: "ghost",
+    layerShown() {return player["PTNew"].points.gte(1e27) || player[this.layer].points.gte(1)},
+    branches: ["PTNew"],
+    passiveGeneration() {
+        let Gen = new Decimal(0)
+
+        return Gen
+    },
+    resetsNothing: true,
+    onPrestige(gain) {
+        let masterKeep = ["blank"]
+
+        if(hasMilestone("CD2New", 13)) masterKeep["upgrades"] = "upgrades"
+
+        console.log(masterKeep);
+        
+        if(hasMilestone("CD2New", 13)) masterKeep["points"] = "points"
+
+        console.log(masterKeep);
+
+        let PTKeep = {start: "start"}
+
+        for (thing in masterKeep) {
+			PTKeep[masterKeep[thing]] = masterKeep[thing]
+	    }
+        
+        console.log(PTKeep);
+
+        let CD1Keep = {}
+
+        for (thing in masterKeep) {
+			CD1Keep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        layerDataReset('PTNew', PTKeep)
+        layerDataReset('CD1New', CD1Keep)
+    },
+    infoboxes: {
+        1: {
+            title: "Your Third Verse",
+            body() { return "You Find French is a cool language. (Sorry for non-French Readers)" },
+        },
+    },
+    tabFormat: {
+        "Challenges": {
+            content: [
+                ["infobox", 1],
+                ["display-text",
+                function() { return 'You have ' + format(player[this.layer].points) + ' '+ layers[this.layer].resource },
+                { "color": "#0000ff", "font-size": "24px" }],
+                "blank",
+                "prestige-button",
+                "blank",
+                "blank",
+                "challenges",
+                "blank",
+                "blank",
+            ],
+        },
+    },
+    challenges: {
+        11: {
+            name: "Hen 1",
+            challengeDescription: "^0,5 Temps de pratique et Gains CD1",
+            goalDescription: "5,000 heures de pratique",
+            rewardDescription: "Débloque un troisième arbre",
+            canComplete: function() {return player["PTNew"].points.gte(5e3)},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(1)},
+        },
+        12: {
+            name: "Hen 2",
+            challengeDescription: "Tous les boosts CD2 sont désactivés",
+            goalDescription: "2e38 Temps de pratique",
+            rewardDescription: "Débloquez plus de jalons CD2",
+            canComplete: function() {return player["PTNew"].points.gte(200e36)},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(2)},
+        },
+        21: {
+            name: "Hen 3",
+            challengeDescription: "S'applique aux deux défis",
+            goalDescription: "5,000 heures de pratique",
+            rewardDescription: "x1 000 Temps de pratique et Gains CD1",
+            canComplete: function() {return player["PTNew"].points.gte(5e3)},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(3)},
         },
     },
 })

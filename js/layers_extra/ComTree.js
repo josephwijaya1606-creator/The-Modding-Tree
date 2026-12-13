@@ -23,22 +23,17 @@ addLayer("ComTree", {
     tooltip() {return "Community Tree"},
     row: "ghost",
     layerShown() {return true},
-    tabFormat: {
-        "Points": {
-            embedLayer: "ComPoints",
-            buttonStyle: {
-                "color": "#00acac",
-                "border": "2px solid #00acac",
-            },
-        },
-        "Breadsticks": {
-            embedLayer: "ComPrestige",
-            buttonStyle: {
-                "color": "#2afd6a",
-                "border": "2px solid #2afd6a",
-            },
-        },
-    },
+    tabFormat: [
+        ["display-text",
+        function() { return 'You have <h3>' + format(player["ComPoints"].points) + '</h3> Points' },
+        { "color": "#ffffff", "font-size": "24px" }],
+        ["display-text",
+        function() { return '(' + format(getResetGain("ComPoints").times(1/100)) + '/sec)' },
+        { "color": "#ffffff", "font-size": "16px" }],
+        ["tree", {0: {0: "ComPrestige"}}]
+    ],
+    previousTab: "tree-tab",
+    leftTab: true,
 })
 
 addLayer("ComPoints", {
@@ -110,8 +105,8 @@ addLayer("ComPrestige", {
     }},
     color: "#2afd6a",
     requires: new Decimal(10),
-    resource: "Points",
-    baseResource: "Skill",
+    resource: "Breadsticks",
+    baseResource: "Points",
     baseAmount() {return player['ComPoints'].points},
     type: "normal",
     exponent: 0.5,
