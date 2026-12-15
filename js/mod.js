@@ -24,15 +24,21 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.3"
+let value = "14.4"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time PT. 4",
+	name: "Christmas Time PT. 5",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 14.4 Christmas PT. 5</h3><br>
+		- Added a New Layer<br>
+		- Fixed A More Spelling Mistakes<br>
+		- Changed The Day's Requirement to be based off of your Progress<br>
+		Have Fun.<br>
+		<br>
 	<h3>vAlpha 14.3 Christmas PT. 4</h3><br>
 		- Added a New Layer<br>
 		- Fixed A few Spelling Mistakes<br>
