@@ -24,15 +24,28 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.4"
+let value = "14.5"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time PT. 5",
+	name: "Christmas Time PT. 6",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 14.5 Christmas PT. 6</h3><br>
+		- Added a New Layer<br>
+		- Fixed some Upgrade tree being visable before it was Unlocked<br>
+		- Fixed some Upgrades<br>
+		- Changed some Upgrades<br>
+		- Fixed The Game Naning on startup<br>
+		Have Fun.<br>
+		<br>
+	<h3>vAlpha 14.4 Christmas PT. 5</h3><br>
+		- Added a New Layer<br>
+		- Fixed Hidded Upgrades Being Buyable<br>
+		Have Fun.<br>
+		<br>
 	<h3>vAlpha 14.4 Christmas PT. 5</h3><br>
 		- Added a New Layer<br>
 		- Fixed A More Spelling Mistakes<br>
