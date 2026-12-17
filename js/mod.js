@@ -24,15 +24,23 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.5"
+let value = "14.6"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time PT. 6",
+	name: "Christmas Time PT. 7",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 14.6 Christmas PT. 7</h3><br>
+		- Added a New Layer<br>
+		- Made Some QoL Code Changes (All Related to Desabling Milestones and Buyable Effects)<br>
+		- Fixed some Upgrade Effects Revealing Early<br>
+		- Made Compleated Challenges Stay Visable<br>
+		- Made Compleated Milestones Stay Visable<br>
+		- Changed Some Buyable Names<br>
+		<br>
 	<h3>vAlpha 14.5 Christmas PT. 6</h3><br>
 		- Added a New Layer<br>
 		- Fixed some Upgrade tree being visable before it was Unlocked<br>
