@@ -2176,7 +2176,7 @@ addLayer("CD4New", {
             cost(x) { return new Decimal.floor(new Decimal(1.25).pow(x.times(2))) },
             display() { return "<h3>x4 Practice Time Gain Per level (softcaped at x1,000) at Level 4 Autobuy The First Upgrade Tree at Level 8 Autobut The Second Upgrade Tree</h3><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+" Practice Time</h3>" },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
-            effect() { return new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(new Decimal.min(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(-1000).pow(0.5).times(-1), new Decimal(0))) },
+            effect() { new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(new Decimal.min(new Decimal.max(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(-1000), new Decimal(0)).pow(0.5).times(-1), new Decimal(0))) },
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
@@ -2198,7 +2198,7 @@ addLayer("CD4New", {
             cost(x) { return new Decimal.floor(new Decimal(1.25).pow(x.times(2))) },
             display() { return "<h3>x4 CD1 Gain Per level (softcaped at x1,000) at Level 4 Row 2 Resets Don't Reset Upgrades at Level 8 Keep all Challenges on this Reset</h3><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+" CD1 Gain</h3>" },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
-            effect() { return new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(new Decimal.min(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(-1000).pow(0.5).times(-1), new Decimal(0))) },
+            effect() { new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(new Decimal.min(new Decimal.max(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(-1000), new Decimal(0)).pow(0.5).times(-1), new Decimal(0))) },
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
