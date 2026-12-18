@@ -14,7 +14,7 @@ addLayer("li", {
     baseResource: "helium", // Name of resource prestige is based on
     baseAmount() {return player.he.points}, // Get the current amount of baseResource
     type: "none", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
     row: 2, // Row the layer is in on the tree (0 is the first row)
     getResetGain(){
         return layers.li.gain.finalgain()
