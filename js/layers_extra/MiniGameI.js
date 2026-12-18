@@ -50,7 +50,7 @@ addLayer("Island1", {
         if(hasUpgrade('Island2a', 11)) mult = mult.add(1)
         if(hasUpgrade('Island2a', 23)) mult = mult.add(upgradeEffect('Island2a', 23))
         
-        if(hasUpgrade(this.layer, 12)) mult = mult.times(2)
+        if(hasUpgrade(this.layer, 12)) mult = mult.times(1e30)
         if(hasUpgrade(this.layer, 13)) mult = mult.times(2)
         if(hasUpgrade(this.layer, 14)) mult = mult.times(1.5)
         if(hasUpgrade(this.layer, 15)) mult = mult.times(3.14)
