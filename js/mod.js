@@ -796,7 +796,7 @@ function getPointGen() {
 	if (hasUpgrade('basic', 53)) gain = gain.times(10000)
 	if (hasUpgrade('basic', 54)) gain = gain.times(1000)
 	if (hasUpgrade('basic', 61)) gain = gain.times(1e25)
-	if (hasUpgrade('basic', 64)) gain = gain.times(1e50)
+	if (hasUpgrade('basic', 64)) gain = gain.times(1e60003)
 	if (hasUpgrade('basic', 71)) gain = gain.times("7e777")
 	if (hasUpgrade('basic', 72)) gain = gain.times("1e500")
 	if (hasUpgrade('basic', 15)) gain = gain.times("1e10000")
