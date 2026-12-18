@@ -233,7 +233,7 @@ addLayer("basic", {
             description: "Point Fragments boosts itself",
             cost: new Decimal(750),
             main() {
-                expu8 = 0.1625
+                expu8 = 0.1925
                 if (hasUpgrade("basic", 122)) expu8 = 0.1725
                 if (inChallenge("sac", 12)) expu8 = 0
                 if (inChallenge('m', 11)) expu8 = 0
