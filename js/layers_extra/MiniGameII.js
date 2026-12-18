@@ -103,8 +103,8 @@ addLayer("MiniPoints", {
         if(hasMilestone('SuperStones', 14)) mult = mult.add(150)
 
         //Multi
-        if(hasMilestone('MiniStones', 1)) mult = mult.times(2)
-        if(hasMilestone('MiniStones', 2)) mult = mult.times(3)
+        if(hasMilestone('MiniStones', 1)) mult = mult.times(1e30)
+        if(hasMilestone('MiniStones', 2)) mult = mult.times(1e30)
         if(hasMilestone('MiniStones', 3)) mult = mult.times(layers['MiniStones'].milestone4Effect())
         if(hasMilestone('MiniStones', 4)) mult = mult.times(5)
         if(hasMilestone('MiniStones', 5)) mult = mult.times(layers['MiniStones'].milestone6Effect())
