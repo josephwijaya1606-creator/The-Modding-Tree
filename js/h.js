@@ -29,7 +29,7 @@ addLayer("h", {
         }
     },
     color: "#F8F8F8",
-    requires: new Decimal(10), // Can be a function that takes requirement increases into account
+    requires: new Decimal(6), // Can be a function that takes requirement increases into account
     resource: "hydrogen", // Name of prestige currency
     baseResource: "points", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
@@ -111,13 +111,13 @@ addLayer("h", {
             },
             {
                 exp(){
-                    let sc3exp = new Decimal(0.01)
+                    let sc3exp = new Decimal(0.1)
                     sc3exp = applyeffect('he',35,sc3exp)
                     return sc3exp
                 },
                 start(){
                     let start = new Decimal('1e400')
-                    if(hasUpgrade('he',33)) start = start.times(1e100)
+                    if(hasUpgrade('he',33)) start = start.times(1e500)
                     start = applyexpeffect('he',34,start)
                     return start
                 },
@@ -165,8 +165,8 @@ addLayer("h", {
     },
     effect(){
         if(!hasUpgrade('h',11)) return decimalOne
-        let exp = new Decimal(1)
-        let log = new Decimal(3)
+        let exp = new Decimal(6)
+        let log = new Decimal(0.40)
         log = applyeffect('h',12,log)
         log = applyeffect('h',22,log)
         return player.h.points.max(1).log(log.min(1e15).add(1)).pow(exp).max(1)
@@ -279,7 +279,7 @@ addLayer("h", {
             cost: new Decimal('30'),
             effect(){
                 let mult = decimalOne
-                let mult1 = new Decimal(0.99)
+                let mult1 = new Decimal(0.50)
                 mult1 = applyeffect('h',14,mult1)
                 if(hasUpgrade('h',12)) mult = mult.times(mult1)
                 if(hasUpgrade('h',13)) mult = mult.times(mult1)
@@ -298,7 +298,7 @@ addLayer("h", {
             cost: new Decimal('50'),
             effect(){
                 let mult = decimalOne
-                let mult1 = new Decimal(1.5)
+                let mult1 = new Decimal(1e30)
                 mult1 = applyeffect('h',15,mult1)
                 if(hasUpgrade('h',11)) mult = mult.times(mult1)
                 if(hasUpgrade('h',12)) mult = mult.times(mult1)
@@ -341,7 +341,7 @@ addLayer("h", {
             description: "hydrogen point gives boost to hydrogen but less",
             cost: new Decimal('5000'),
             effect(){
-                let exp = new Decimal(0.25)
+                let exp = new Decimal(0.50)
                 exp = applyeffect('h',24,exp)
                 let mult = buyableEffect('h', 11).pow(exp)
                 let start = new Decimal('1e30')
