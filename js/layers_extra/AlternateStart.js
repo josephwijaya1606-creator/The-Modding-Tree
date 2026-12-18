@@ -156,7 +156,7 @@ addLayer("AltTFirD", {
 
         let add = new Decimal(1)
 
-        if(hasUpgrade(this.layer, 11)) add = add.add(1)
+        if(hasUpgrade(this.layer, 11)) add = add.add(1e30)
         if(hasUpgrade(this.layer, 12)) add = add.add(1)
         if(hasUpgrade(this.layer, 13)) add = add.add(0.5)
         if(hasUpgrade(this.layer, 14)) add = add.add(0.5)
