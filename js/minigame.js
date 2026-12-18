@@ -23,7 +23,7 @@ addLayer("mini", {
     },
     gain:{
         mult(){
-            let mult = decimalOne
+            let mult = new decimal
             mult = mult.times(layers.mini.A.gain())
             return mult
         },
@@ -41,7 +41,7 @@ addLayer("mini", {
             return layers.mini.A.mult().pow(layers.mini.A.exp())
         },
         mult(){
-            let mult = decimalOne
+            let mult = new decimal(1e30)
             mult = mult.times(buyableEffect('mini', 11))
             mult = applyeffect('mini',15,mult)
             return mult
@@ -122,7 +122,7 @@ addLayer("mini", {
             cost: new Decimal('1000'),
             effect(){
                 let mult = decimalZero
-                let mult1 = decimalOne
+                let mult1 = new decimal(10)
                 if(hasUpgrade('mini',11)) mult = mult.add(mult1)
                 if(hasUpgrade('mini',12)) mult = mult.add(mult1)
                 if(hasUpgrade('mini',13)) mult = mult.add(mult1)
