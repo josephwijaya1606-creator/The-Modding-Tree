@@ -233,10 +233,10 @@ addLayer("basic", {
             description: "Point Fragments boosts itself",
             cost: new Decimal(750),
             main() {
-                expu8 = 0.1625
-                if (hasUpgrade("basic", 122)) expu8 = 0.1725
-                if (inChallenge("sac", 12)) expu8 = 0
-                if (inChallenge('m', 11)) expu8 = 0
+                expu8 = 1
+                if (hasUpgrade("basic", 122)) expu8 = 1.5
+                if (inChallenge("sac", 12)) expu8 = 0.175
+                if (inChallenge('m', 11)) expu8 = 0.120
                 upgEffect24 = upgradeEffect(this.layer, this.id)
                 softcapDescription24 = ""
                 sdsc = ""
