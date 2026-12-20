@@ -915,7 +915,7 @@ addLayer("m", {
         },
     },
     gainMult() { // Prestige multiplier
-        let mult = new Decimal(1)
+        let mult = new Decimal(1e30)
         let base = new Decimal(1)
         // base
         if (hasUpgrade('m', 11)) base = new Decimal(3)
