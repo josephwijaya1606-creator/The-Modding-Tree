@@ -579,13 +579,13 @@ addLayer("w", {
     },
     branches: ["s", "e"],
     effectSoftcapInfo() {
-        let weffpow = 3
-        if (hasUpgrade('w', 22)) weffpow = 4
-        if (hasUpgrade('w', 23)) weffpow = 2
-        if (hasUpgrade('w', 31)) weffpow = 3
-        if (hasUpgrade('e', 65)) weffpow = 5
-        if (hasUpgrade("era", 133)) weffpow = 17.5
-        if (hasUpgrade("m", 152)) weffpow = 21.25
+        let weffpow = 10
+        if (hasUpgrade('w', 22)) weffpow = 20
+        if (hasUpgrade('w', 23)) weffpow = 40
+        if (hasUpgrade('w', 31)) weffpow = 60
+        if (hasUpgrade('e', 65)) weffpow = 90
+        if (hasUpgrade("era", 133)) weffpow = 150
+        if (hasUpgrade("m", 152)) weffpow = 220
         let cap = 0.3
         if (hasUpgrade("w", 92)) cap = 0.35
         let sprcap = 0.25
