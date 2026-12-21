@@ -521,27 +521,27 @@ addLayer("prestige", {
         return exp
     },
     effectSoftcapInfo() {
-        let cap = 0.3
-        let spreff = 0.5
-        let hcapeff = 0.5
-        if (hasMilestone('sac', 8)) cap = 0.31
-        if (hasUpgrade('prestige', 42)) cap = 0.4
-        if (hasUpgrade('basic', 35)) cap = 0.37
-        if (hasMilestone('sac', 17)) cap = 0.41
-        if (hasUpgrade('basic', 65)) cap = 0.35
-        if (hasUpgrade('e', 53)) cap = 0.375
-        if (hasUpgrade('prestige', 43)) cap = 0.45
-        if (hasUpgrade('prestige', 44)) cap = 0.551
-        if (hasMilestone('sac', 29)) cap = 0.65
-        if (hasUpgrade('prestige', 53)) cap = 0.78
-        if (hasUpgrade('prestige', 25)) cap = 0.89
-        if (hasMilestone('prestige', 8)) spreff = 0.67
-        if (hasUpgrade('prestige', 72)) spreff = 0.75
-        if (hasUpgrade('s', 95)) spreff = 0.95
-        if (hasMilestone('prestige', 12)) hcapeff = 0.53
-        let inscapeff = 0.2
-        if (hasUpgrade("m", 143)) inscapeff = 0.25
-        if (hasMilestone("sac", 129)) inscapeff = 0.28
+        let cap = 1
+        let spreff = 1
+        let hcapeff = 1
+        if (hasMilestone('sac', 8)) cap = 1
+        if (hasUpgrade('prestige', 42)) cap = 1
+        if (hasUpgrade('basic', 35)) cap = 1
+        if (hasMilestone('sac', 17)) cap = 1
+        if (hasUpgrade('basic', 65)) cap = 1
+        if (hasUpgrade('e', 53)) cap = 1
+        if (hasUpgrade('prestige', 43)) cap = 1
+        if (hasUpgrade('prestige', 44)) cap = 1
+        if (hasMilestone('sac', 29)) cap = 1
+        if (hasUpgrade('prestige', 53)) cap = 1
+        if (hasUpgrade('prestige', 25)) cap = 1
+        if (hasMilestone('prestige', 8)) spreff = 1
+        if (hasUpgrade('prestige', 72)) spreff = 1
+        if (hasUpgrade('s', 95)) spreff = 1
+        if (hasMilestone('prestige', 12)) hcapeff = 1
+        let inscapeff = 1
+        if (hasUpgrade("m", 143)) inscapeff = 1
+        if (hasMilestone("sac", 129)) inscapeff = 1
         const effectBoost = hasUpgrade("rebirth", 74) ? 4 : 2.5
         return {
             formula: `(Prestige Points + 1)^${effectBoost}`,
