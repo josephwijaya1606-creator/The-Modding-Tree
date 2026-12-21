@@ -586,9 +586,9 @@ addLayer("w", {
         if (hasUpgrade('e', 65)) weffpow = 5
         if (hasUpgrade("era", 133)) weffpow = 17.5
         if (hasUpgrade("m", 152)) weffpow = 21.25
-        let cap = 0.3
-        if (hasUpgrade("w", 92)) cap = 0.35
-        let sprcap = 0.25
+        let cap = 1
+        if (hasUpgrade("w", 92)) cap = 1
+        let sprcap = 1
         return {
             formula: `(Water + 1)^${weffpow}`,
             exponent: weffpow,
