@@ -1044,9 +1044,9 @@ addLayer("e", {
     if (hasMilestone('e', 24)) enpow = 13500
     if (hasUpgrade('basic', 113)) enpow = 8888
     if (hasUpgrade('e', 154)) enpow = 11111
-    let cap = 0.4
-    if (hasUpgrade("w", 91)) cap = 0.45
-    let spc = 0.6
+    let cap = 1
+    if (hasUpgrade("w", 91)) cap = 1
+    let spc = 1
     return {
         formula: `(Energy + 1)^${enpow}`,
         exponent: enpow,
