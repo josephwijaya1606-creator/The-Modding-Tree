@@ -1076,14 +1076,14 @@ addLayer("mega", {
         return exp
     },
     effectSoftcapInfo() {
-        let cap = 0.3
-        let sprcap = 0.5
-        let hypcap = 0.4
-        if (hasUpgrade('mega', 81)) cap = 0.45
-        if (hasUpgrade('mega', 83)) cap = 0.6125
-        if (hasUpgrade('m', 91)) cap = 0.825
-        if (hasUpgrade("basic", 121)) cap = 0.9025
-        if (hasUpgrade('era', 264)) sprcap = 0.565
+        let cap = 01
+        let sprcap = 1
+        let hypcap = 1
+        if (hasUpgrade('mega', 81)) cap = 1
+        if (hasUpgrade('mega', 83)) cap = 1
+        if (hasUpgrade('m', 91)) cap = 1
+        if (hasUpgrade("basic", 121)) cap = 1
+        if (hasUpgrade('era', 264)) sprcap = 1
         const effectBoost = hasUpgrade("era", 81) ? 3.5 : hasUpgrade("basic", 101) ? 3 : 1
         return {
             formula: `(Mega Points + 1)^${effectBoost}`,
