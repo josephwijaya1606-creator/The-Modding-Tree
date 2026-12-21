@@ -547,33 +547,33 @@ addLayer("rebirth", {
     },
     effectSoftcapInfo() {
         const effectBoost = hasUpgrade("rebirth", 74) ? 1.7 : 1.57
-        let sc = 0.35
-        if (hasUpgrade('rebirth', 33)) sc = 0.375
-        if (hasAchievement('a', 56)) sc = 0.4
-        if (hasAchievement('a', 64)) sc = 0.42
-        if (hasMilestone('sac', 8)) sc = 0.43
-        if (hasUpgrade('rebirth', 42)) sc = 0.445
-        if (hasUpgrade('rebirth', 43)) sc = 0.475
-        if (hasMilestone('sac', 16)) sc = 0.49
-        if (hasUpgrade('basic', 35)) sc = 0.55
-        if (hasMilestone('sac', 17)) sc = 0.58
-        if (hasUpgrade('basic', 55)) sc = 0.64
-        if (hasUpgrade('rebirth', 51)) sc = 0.67
-        if (hasUpgrade('rebirth', 52)) sc = 0.7
-        if (hasUpgrade('rebirth', 53)) sc = 0.73
-        if (hasUpgrade('rebirth', 54)) sc = 0.77
-        if (hasUpgrade('rebirth', 15)) sc = 0.8
-        if (hasUpgrade('s', 92)) sc = 0.865
-        if (hasMilestone('rebirth', 12)) sc = 0.915
-        let sprcap = 0.4
-        if (hasUpgrade('rebirth', 44)) sprcap = 0.45
-        if (hasUpgrade('basic', 65)) sprcap = 0.5
-        if (hasUpgrade('rebirth', 35)) sprcap = 0.725
-        let hyprcap = 0.3
-        if (hasUpgrade('rebirth', 71)) hyprcap = 0.375
-        if (hasUpgrade("rebirth", 95)) hyprcap = 0.44
-        let inscap = 0.2
-        if (hasUpgrade("era", 404)) inscap = 0.23
+        let sc = 1
+        if (hasUpgrade('rebirth', 33)) sc = 1
+        if (hasAchievement('a', 56)) sc = 1
+        if (hasAchievement('a', 64)) sc = 1
+        if (hasMilestone('sac', 8)) sc = 1
+        if (hasUpgrade('rebirth', 42)) sc = 1
+        if (hasUpgrade('rebirth', 43)) sc = 1
+        if (hasMilestone('sac', 16)) sc = 1
+        if (hasUpgrade('basic', 35)) sc = 1
+        if (hasMilestone('sac', 17)) sc = 1
+        if (hasUpgrade('basic', 55)) sc = 1
+        if (hasUpgrade('rebirth', 51)) sc = 1
+        if (hasUpgrade('rebirth', 52)) sc = 1
+        if (hasUpgrade('rebirth', 53)) sc = 1
+        if (hasUpgrade('rebirth', 54)) sc = 1
+        if (hasUpgrade('rebirth', 15)) sc = 1
+        if (hasUpgrade('s', 92)) sc = 1
+        if (hasMilestone('rebirth', 12)) sc = 1
+        let sprcap = 1
+        if (hasUpgrade('rebirth', 44)) sprcap = 1
+        if (hasUpgrade('basic', 65)) sprcap = 1
+        if (hasUpgrade('rebirth', 35)) sprcap = 1
+        let hyprcap = 1
+        if (hasUpgrade('rebirth', 71)) hyprcap = 1
+        if (hasUpgrade("rebirth", 95)) hyprcap = 1
+        let inscap = 1
+        if (hasUpgrade("era", 404)) inscap = 1
         return {
             formula: `(Rebirth Points + 1)^${effectBoost}`,
             exponent: effectBoost,
