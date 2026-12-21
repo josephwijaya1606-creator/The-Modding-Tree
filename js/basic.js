@@ -98,9 +98,9 @@ addLayer("basic", {
                 expu2 = info.exponent
                 softcapDescription12 = ""
                 sdsc = ""
-                scpow = 0.5
-                sppow = 0.4
-                hcpow = 0.3
+                scpow = 1
+                sppow = 1
+                hcpow = 1
                 upgEffect12 = upgradeEffect(this.layer, this.id)
                 if (upgEffect12.gte(new Decimal("e50000000")) ) {
                     softcapDescription12 = " (Softcapped)"
@@ -139,8 +139,8 @@ addLayer("basic", {
                 if (inChallenge('m', 11)) expu3 = 0
                 softcapDescription13 = ""
                 sdsc = ""
-                scpow = 0.5
-                sppow = 0.3
+                scpow = 1
+                sppow = 1
                 upgEffect13 = upgradeEffect(this.layer, this.id)
                 if (upgEffect13.gte(new Decimal("e5e6")) ) {
                     softcapDescription13 = " (Softcapped)"
@@ -185,9 +185,9 @@ addLayer("basic", {
                 upgEffect21 = upgradeEffect(this.layer, this.id)
                 softcapDescription21 = ""
                 sdsc = ""
-                scpow = 0.5
-                sppow = 0.4
-                hcpow = 0.3
+                scpow = 1
+                sppow = 1
+                hcpow = 1
                 if (upgEffect21.gte(new Decimal("e5e6")) ) {
                     softcapDescription21 = " (Softcapped)"
                     sdsc = ". Softcaps ^" + scpow + " at e5e6"
@@ -240,9 +240,9 @@ addLayer("basic", {
                 upgEffect24 = upgradeEffect(this.layer, this.id)
                 softcapDescription24 = ""
                 sdsc = ""
-                scpow = 0.5
-                sppow = 0.4
-                hycpow = 0.5
+                scpow = 1
+                sppow = 1
+                hycpow = 1
                 if (upgEffect24.gte(new Decimal("e40e6")) ) {
                     softcapDescription24 = " (Softcapped)"
                     sdsc = ". Softcaps ^" + scpow + " at e40e6"
@@ -291,10 +291,10 @@ addLayer("basic", {
                 upgEffect32 = upgradeEffect(this.layer, this.id)
                 softcapDescription32 = ""
                 sdsc = ""
-                scpow = 0.5
-                if (hasUpgrade('m', 95)) scpow = 0.522
-                sppow = 0.4
-                hcpow = 0.375
+                scpow = 1
+                if (hasUpgrade('m', 95)) scpow = 1
+                sppow = 1
+                hcpow = 1
                 if (upgEffect32.gte(new Decimal("e100e6")) ) {
                     softcapDescription32 = " (Softcapped)"
                     sdsc = ". Softcaps ^" + scpow + " at e100e6"
@@ -442,7 +442,7 @@ addLayer("basic", {
                 upgEffect81 = upgradeEffect(this.layer, this.id)
                 softcapDescription81 = ""
                 sdsc = ""
-                scpow = 0.5
+                scpow = 1
                 if (upgEffect81.gte(new Decimal("e2.5e12")) ) {
                     softcapDescription81 = " (Softcapped)"
                     sdsc = ". Softcaps ^" + scpow + " at e2.5e12"
@@ -472,7 +472,7 @@ addLayer("basic", {
                 upgEffect82 = upgradeEffect(this.layer, this.id)
                 softcapDescription82 = ""
                 sdsc = ""
-                scpow = 0.4
+                scpow = 1
                 if (upgEffect82.gte(new Decimal("e5e11")) ) {
                     softcapDescription82 = " (Softcapped)"
                     sdsc = ". Softcaps ^" + scpow + " at e5e11"
@@ -525,8 +525,8 @@ addLayer("basic", {
                 upgEffect84 = upgradeEffect(this.layer, this.id)
                 softcapDescription84 = ""
                 sdsc = ""
-                scpow = 0.3
-                spcpow = 0.2
+                scpow = 1
+                spcpow = 1
                 if (upgEffect84.gte(new Decimal("e175")) ) {
                     softcapDescription84 = " (Softcapped)"
                     sdsc = ". Softcaps ^" + scpow + " at e175"
