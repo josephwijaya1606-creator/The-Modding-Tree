@@ -47,9 +47,9 @@ addLayer("c", {
         if (hasUpgrade("c", 72)) player.c.preRT = player.c.preRT.mul(new Decimal(scale).pow(getBuyableAmount("c", 14).add(xtrac14)))
 
         // base mult
-        if (hasAchievement('sa', 35)) player.c.preBM = player.c.preBM.mul(1.01)
+        if (hasAchievement('sa', 35)) player.c.preBM = player.c.preBM.mul(1e8)
         if (hasAchievement('sa', 36)) player.c.preBM = player.c.preBM.mul(1.04)
-        if(hasUpgrade("c", 11)) player.c.preBM = player.c.preBM.mul(1.5)
+        if(hasUpgrade("c", 11)) player.c.preBM = player.c.preBM.mul(1e30)
         player.c.preBM = player.c.preBM.mul(buyableEffect('c', 12))
         if(hasMilestone("sac", 112)) player.c.preBM = player.c.preBM.mul(3)
         if(hasUpgrade("c", 21)) player.c.preBM = player.c.preBM.mul(1.25)
