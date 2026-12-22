@@ -283,7 +283,7 @@ addLayer("v", {
     baseResourceSingular: "case",
     baseAmount() { return player.points }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         let mult = tmp.s.sevEffect.mul(tmp.d.effect).mul(tmp.f.effect[0])
         if (hasUpgrade("v", 22)) mult = mult.mul(upgradeEffect("v", 22))
@@ -567,7 +567,7 @@ addLayer("i", {
     baseResourceSingular: "case",
     baseAmount() { return player.points }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.08, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
     effect() {
         if (inChallenge("u", 12)) return decimalOne
         let eff = player.i.points.add(1).sqr()
@@ -801,7 +801,7 @@ addLayer("r", {
     exponent: 1.7, // Prestige currency exponent
     base: new Decimal(1e4),
     effectBase() {
-        let base = new Decimal(100)
+        let base = new Decimal(1e30)
         if (hasUpgrade("r", 11)) base = base.mul(upgradeEffect("r", 11))
         if (hasUpgrade("r", 13)) base = base.mul(upgradeEffect("r", 13))
         if (hasUpgrade("u", 13)) base = base.mul(upgradeEffect("u", 13)[0])
@@ -1220,35 +1220,35 @@ addLayer("u", {
     },
     milestones: {
         0: {
-            requirementDescription: () => formatWhole(2) + " uncoaters",
+            requirementDescription: () => formatWhole(0) + " uncoaters",
             effectDescription: "Keep Infectivity/Replicator milestones on reset.",
-            done() { return player.u.points.gte(2) }
+            done() { return player.u.points.gte(0) }
         },
         1: {
-            requirementDescription: () => formatWhole(3) + " uncoaters",
+            requirementDescription: () => formatWhole(0) + " uncoaters",
             effectDescription: () => "Gain " + format(displayRate(100)) + "% of infectivity gain per second.",
-            done() { return player.u.points.gte(3) }
+            done() { return player.u.points.gte(0) }
         },
         2: {
-            requirementDescription: () => formatWhole(6) + " uncoaters",
+            requirementDescription: () => formatWhole(0) + " uncoaters",
             effectDescription: "Keep Infectivity/Replicator upgrades on reset.",
-            done() { return player.u.points.gte(6) }
+            done() { return player.u.points.gte(0) }
         },
         3: {
-            requirementDescription: () => formatWhole(8) + " uncoaters",
+            requirementDescription: () => formatWhole(0) + " uncoaters",
             effectDescription: "Autobuy replicators.",
             toggles: [["u", "auto"]],
-            done() { return player.u.points.gte(8) }
+            done() { return player.u.points.gte(0) }
         },
         4: {
-            requirementDescription: () => formatWhole(10) + " uncoaters",
+            requirementDescription: () => formatWhole(0) + " uncoaters",
             effectDescription: "Replicators reset nothing.",
-            done() { return player.u.points.gte(10) }
+            done() { return player.u.points.gte(0) }
         },
         5: {
-            requirementDescription: () => formatWhole(15) + " uncoaters",
+            requirementDescription: () => formatWhole(0) + " uncoaters",
             effectDescription: "Unlock uncoater challenges.",
-            done() { return player.u.points.gte(15) }
+            done() { return player.u.points.gte(0) }
         },
     },
     upgrades: {
@@ -1873,22 +1873,22 @@ addLayer("s", {
         0: {
             requirementDescription: () => formatWhole(2) + " symptoms",
             effectDescription: "Keep Infectivity/Replicator milestones on reset.",
-            done() { return player.s.points.gte(2) }
+            done() { return player.s.points.gte(0) }
         },
         1: {
             requirementDescription: () => formatWhole(3) + " symptoms",
             effectDescription: "Keep Infectivity/Replicator upgrades on reset.",
-            done() { return player.s.points.gte(3) }
+            done() { return player.s.points.gte(0) }
         },
         2: {
             requirementDescription: () => formatWhole(4) + " symptoms",
             effectDescription: "Unlock symptom buyables.",
-            done() { return player.s.points.gte(4) }
+            done() { return player.s.points.gte(0) }
         },
         3: {
             requirementDescription: () => formatWhole(10) + " symptoms",
             effectDescription: "Unlock two more symptom buyables.",
-            done() { return player.s.points.gte(10) }
+            done() { return player.s.points.gte(0) }
         },
     },
     upgrades: {
@@ -2606,7 +2606,7 @@ addLayer("d", {
     baseResource: "severity", // Name of resource prestige is based on
     baseAmount() { return player.s.severity }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.0035, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
     effect() {
         let eff = player.d.points.add(1).pow(5)
         if (eff.gte("eee3")) eff = eff.log10().pow("e997")
@@ -2728,44 +2728,44 @@ addLayer("d", {
         0: {
             requirementDescription: () => formatWhole(1) + " total death",
             effectDescription: "Keep uncoater/symptom milestones on reset.",
-            done() { return player.d.total.gte(1) }
+            done() { return player.d.total.gte(0) }
         },
         1: {
             requirementDescription: () => formatWhole(2) + " total deaths",
             effectDescription: "You can buy max uncoaters.",
-            done() { return player.d.total.gte(2) }
+            done() { return player.d.total.gte(0) }
         },
         2: {
             requirementDescription: () => formatWhole(3) + " total deaths",
             effectDescription: "Autobuy uncoaters and unlock upgrades.",
             toggles: [["d", "auto"]],
-            done() { return player.d.total.gte(3) }
+            done() { return player.d.total.gte(0) }
         },
         3: {
             requirementDescription: () => formatWhole(4) + " total deaths",
             effectDescription: "Keep uncoater challenge completions.",
-            done() { return player.d.total.gte(4) }
+            done() { return player.d.total.gte(0) }
         },
         4: {
             requirementDescription: () => formatWhole(6) + " total deaths",
             effectDescription: () => "'Smell Loss' (SU31) buys " + formatWhole(10) + " times more and buyables cost nothing.",
-            done() { return player.d.total.gte(6) }
+            done() { return player.d.total.gte(0) }
         },
         5: {
             requirementDescription: () => formatWhole(24) + " total deaths",
             effectDescription: "Uncoaters reset nothing.",
-            done() { return player.d.total.gte(24) }
+            done() { return player.d.total.gte(0) }
         },
         6: {
             requirementDescription: () => formatWhole(48) + " total deaths",
             effectDescription: "Keep previous upgrades on reset.",
-            done() { return player.d.total.gte(48) }
+            done() { return player.d.total.gte(0) }
         },
         7: {
             requirementDescription: () => formatWhole(96) + " total deaths",
             effectDescription: "Autobuy symptoms.",
             toggles: [["d", "autos"]],
-            done() { return player.d.total.gte(96) }
+            done() { return player.d.total.gte(0) }
         },
         8: {
             requirementDescription: () => formatWhole(2 ** 20) + " total deaths",
@@ -2775,7 +2775,7 @@ addLayer("d", {
         9: {
             requirementDescription: () => formatWhole(2 ** 32) + " total deaths",
             effectDescription: () => "Symptoms reset nothing and 'Smell Loss' (SU31) buys " + formatWhole(2) + " times more often.",
-            done() { return player.d.total.gte(2 ** 32) }
+            done() { return player.d.total.gte(2 ** 20) }
         },
         10: {
             requirementDescription: () => formatWhole(Decimal.dNumberMax) + " total deaths",
