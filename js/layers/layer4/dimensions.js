@@ -157,7 +157,7 @@ addLayer("d", {
       player.d.variable = new Decimal(1);
     }
   },
-  exponent: 0.5, // Prestige currency exponent
+  exponent: 99.56, // Prestige currency exponent
   gainMult() {
     // Calculate the multiplier for main currency from bonuses
     mult = new Decimal(1);
