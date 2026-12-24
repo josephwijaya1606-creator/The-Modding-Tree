@@ -758,7 +758,7 @@ function getPointGen() {
 	if(!canGenPoints())
 		return new Decimal(0)
 
-	let gain = new Decimal(1)
+	let gain = new Decimal(1e9)
 
 	// layer effect
 
@@ -1114,7 +1114,7 @@ function getPointGen() {
 
 
 	// power (^)
-	if (hasUpgrade('basic', 43)) gain = gain.pow(1.05)
+	if (hasUpgrade('basic', 43)) gain = gain.pow(2)
 	if (hasUpgrade('basic', 54)) gain = gain.pow(1.04)
 	if (hasUpgrade('basic', 72)) gain = gain.pow(1.015)
 	if (hasUpgrade('basic', 93)) gain = gain.pow(1.02)
