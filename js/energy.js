@@ -1030,20 +1030,20 @@ addLayer("e", {
     },
     branches: ["sac", "mega"],
     effectSoftcapInfo() {
-    let enpow = 50
-    if (hasMilestone('e', 2)) enpow = 90
-    if (hasMilestone('e', 3)) enpow = 200
-    if (hasMilestone('sac', 12)) enpow = 250
-    if (hasMilestone('e', 6)) enpow = 350
-    if (hasMilestone('e', 7)) enpow = 700
-    if (hasUpgrade('basic', 55)) enpow = 1200
-    if (hasMilestone('e', 8)) enpow = 400
-    if (hasUpgrade('m', 34)) enpow = 2250
-    if (hasUpgrade('e', 25)) enpow = 5000
-    if (hasUpgrade('era', 122)) enpow = 10000
+    let enpow = 100
+    if (hasMilestone('e', 2)) enpow = 200
+    if (hasMilestone('e', 3)) enpow = 300
+    if (hasMilestone('sac', 12)) enpow = 400
+    if (hasMilestone('e', 6)) enpow = 600
+    if (hasMilestone('e', 7)) enpow = 900
+    if (hasUpgrade('basic', 55)) enpow = 1300
+    if (hasMilestone('e', 8)) enpow = 3500
+    if (hasUpgrade('m', 34)) enpow = 5900
+    if (hasUpgrade('e', 25)) enpow = 6000
+    if (hasUpgrade('era', 122)) enpow = 11000
     if (hasMilestone('e', 24)) enpow = 13500
-    if (hasUpgrade('basic', 113)) enpow = 8888
-    if (hasUpgrade('e', 154)) enpow = 11111
+    if (hasUpgrade('basic', 113)) enpow = 16000
+    if (hasUpgrade('e', 154)) enpow = 60000
     let cap = 0.4
     if (hasUpgrade("w", 91)) cap = 0.45
     let spc = 0.6
