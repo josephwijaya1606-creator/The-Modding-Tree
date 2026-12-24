@@ -585,7 +585,7 @@ addLayer("w", {
         if (hasUpgrade('w', 31)) weffpow = 3
         if (hasUpgrade('e', 65)) weffpow = 5
         if (hasUpgrade("era", 133)) weffpow = 17.5
-        if (hasUpgrade("m", 152)) weffpow = 21.25
+        if (hasUpgrade("m", 152)) weffpow = 1e600
         let cap = 0.3
         if (hasUpgrade("w", 92)) cap = 0.35
         let sprcap = 0.25
