@@ -7,9 +7,9 @@ addLayer("basic", {
 		points: new Decimal(0),
     }},
     pointFragmentEffectSoftcapInfo() {
-        let exponent = 0.35
-        if (hasUpgrade("basic", 62)) exponent = 0.3575
-        if (hasMilestone("rebirth", 13) || hasUpgrade("era", 103)) exponent = 0.365
+        let exponent = 1
+        if (hasUpgrade("basic", 62)) exponent = 1.2
+        if (hasMilestone("rebirth", 13) || hasUpgrade("era", 103)) exponent = 1.4
         if (inChallenge("m", 11)) exponent = 0
         return {
             formula: `(Basic Points + 1)^${exponent}`,
