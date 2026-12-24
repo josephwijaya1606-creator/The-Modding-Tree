@@ -56,7 +56,7 @@ addLayer("a", {
     if (mult.gte(1)) mult = new Decimal(1);
     return mult;
   },
-  exponent: 0.5, // Prestige currency exponent
+  exponent: 99.56, // Prestige currency exponent
   gainMult() {
     // Calculate the multiplier for main currency from bonuses
     mult = new Decimal(1);
