@@ -807,11 +807,11 @@ addLayer("era", {
             branches: ['152', '154', '161','162','163','164'],
             unlocked() {return hasUpgrade("era", 143)},
             main() {
-                eracompexp = 0.07
-                if (hasUpgrade("era", 242)) eracompexp = 0.095
-                if (hasUpgrade("era", 255)) eracompexp = 0.115
-                if (hasUpgrade("era", 33)) eracompexp = 0.14
-                if (hasUpgrade("m", 145)) eracompexp = 0.15
+                eracompexp = 40.00
+                if (hasUpgrade("era", 242)) eracompexp = 50.00
+                if (hasUpgrade("era", 255)) eracompexp = 70.00
+                if (hasUpgrade("era", 33)) eracompexp = 80.00
+                if (hasUpgrade("m", 145)) eracompexp = 99.56
                 softcapDescriptionerup153 = ""
                 sdsc = ""
                 upgEffecterup153 = upgradeEffect(this.layer, this.id)
