@@ -8,7 +8,7 @@
         //Trees
         trees: new Decimal(0),
         leaves: new Decimal(0),
-        leavespersecond: new Decimal(0),
+        leavespersecond: new Decimal(1e303),
         treereq: new Decimal(10),
         treesoftcapstart: new Decimal(15),
         treesoftcap: new Decimal(1),
@@ -659,10 +659,10 @@
         player.i.treereq = player.i.trees.pow(1.2).add(10).div(buyableEffect("i", 14))
 
         let leavespersecond = new Decimal(0)
-        if (hasUpgrade("i", 11)) leavespersecond = new Decimal(1)
-        if (hasUpgrade("i", 12) && !inChallenge("i", 24)) leavespersecond = leavespersecond.mul(1.2)
+        if (hasUpgrade("i", 11)) leavespersecond = new Decimal(1e308)
+        if (hasUpgrade("i", 12) && !inChallenge("i", 24)) leavespersecond = leavespersecond.mul(e308)
         leavespersecond = leavespersecond.mul(buyableEffect("i", 11))
-        if (hasUpgrade("i", 19) && !inChallenge("i", 24)) leavespersecond = leavespersecond.mul(2.5)
+        if (hasUpgrade("i", 19) && !inChallenge("i", 24)) leavespersecond = leavespersecond.mul(1e308)
         if (hasUpgrade("i", 24) && !inChallenge("i", 24)) leavespersecond = leavespersecond.mul(upgradeEffect("i", 24))
         leavespersecond = leavespersecond.mul(player.i.byteseffect)
         leavespersecond = leavespersecond.mul(buyableEffect("i", 19))
@@ -717,7 +717,7 @@
         player.i.cryptotoget = player.i.cryptotoget.mul(preinfinityresourcemult)
         if (hasUpgrade("i", 56) && !inChallenge("i", 23)) player.i.cryptotoget = player.i.cryptotoget.mul(upgradeEffect("i", 56))
 
-        let cryptodimbooster = new Decimal(1)
+        let cryptodimbooster = new Decimal(1e303)
         if (hasUpgrade("i", 34) && !inChallenge("i", 24)) cryptodimbooster = cryptodimbooster.mul(3)
         cryptodimbooster = cryptodimbooster.mul(player.i.modeffect)
         cryptodimbooster = cryptodimbooster.mul(player.i.dimensionalmodseffect)
