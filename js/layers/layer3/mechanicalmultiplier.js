@@ -550,7 +550,7 @@ addLayer("chm", {
   canBuyMax() {
     return false;
   },
-  exponent: 0.5, // Prestige currency exponent
+  exponent: 99.56, // Prestige currency exponent
   directMult() {
     // Calculate the multiplier for main currency from bonuses
     mult = new Decimal(1);
