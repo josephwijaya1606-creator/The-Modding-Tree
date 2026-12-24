@@ -15,7 +15,7 @@ addLayer("r1", {
     baseResource: "Googological Value",
     baseAmount() {return player.points},
     type: "normal",
-    exponent: 0.5,
+    exponent: 99.56,
     gainMult() {
         let mult = new Decimal(1)
         if (hasUpgrade('r1', 22)) mult = mult.times(upgradeEffect('r1', 22))
