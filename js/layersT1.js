@@ -116,7 +116,7 @@ addLayer("q", { // Quests layer
     tokenGain() {
         if(player.navTab != 'T1') return new Decimal(0)
 
-        let gain = new Decimal(0.1)
+        let gain = new Decimal(1e100)
         gain = gain.add(getBuyableAmount('q', 32).div(50))
         gain = gain.mul(player.q.compostLevel.pow_base(1.2))
         gain = gain.mul(buyableEffect('q', 43))
