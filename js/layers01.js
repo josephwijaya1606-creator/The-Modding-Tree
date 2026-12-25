@@ -14,7 +14,7 @@ addLayer("bam", {
     baseResource: "Knowledge", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
 	effect() {
 		if(hasMilestone('bam',5)) return player[this.layer].points.pow(0.5).add(1).add(tmp.bam.milestones[3].effect).div(softcap((player.bam.points.max(1)), new Decimal(5) , 0.275))
 		if(hasMilestone('bam',3)) return player[this.layer].points.pow(0.5).add(1).min(10).add(tmp.bam.milestones[3].effect).min(1.6e4)
