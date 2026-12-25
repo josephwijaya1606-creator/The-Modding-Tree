@@ -825,7 +825,7 @@ addLayer("p", { // Plants layer
             description: "Plants multiply point gain slightly",
             cost: (new Decimal(155)),
             unlocked() {return hasMilestone('g', 0)},
-            effect() {return player.p.points.add(1).pow(0.5)},
+            effect() {return player.p.points.add(1).pow(10)},
             effectDisplay() {return "x"+format(upgradeEffect('p', 31))},
             tooltip: "Plants ^ 0.5",
         },
@@ -892,7 +892,7 @@ addLayer("p", { // Plants layer
             description: "Multiply Point gain based on Plants",
             cost() {if(hasUpgrade('p', 52)){return 600}else{return 500}},
             unlocked() {return new Decimal(challengeCompletions('z', 12)).gte(1)},
-            effect() {return new Decimal(2).pow(player.p.points.pow(0.5))},
+            effect() {return new Decimal(2).pow(player.p.points.pow(100))},
             effectDisplay() {return "x"+format(upgradeEffect('p', 51))},
             tooltip: "Cost increases when Plant Upgrade 5-2 is bought. Formula: 2 ^ (Plants ^ 0.5)",
         },
@@ -1009,7 +1009,7 @@ addLayer("p", { // Plants layer
               let base = new Decimal(2);
               if (hasMilestone('g', 1)) base = base.minus(0.1);
               if (hasUpgrade('g', 42)) base = base.minus(0.1);
-              let cost = base.pow(x).times(10);
+              let cost = base.pow(x).times(2);
               if (hasUpgrade('g', 14)) cost = cost.dividedBy(upgradeEffect('g', 14));
               if (hasUpgrade('p', 44)) cost = cost.dividedBy(upgradeEffect('p', 44));
               if (hasUpgrade('p', 52)) cost = cost.dividedBy(upgradeEffect('p', 52));
@@ -1045,7 +1045,7 @@ addLayer("p", { // Plants layer
                 max = max.min(this.purchaseLimit)
                 if(max.gt(getBuyableAmount('p', 11))) setBuyableAmount('p', 11, max.add(1).floor())
             },
-            purchaseLimit: new Decimal("1e9"),
+            purchaseLimit: new Decimal("1e200"),
         },
         12: {
             title: "Saguaro",
@@ -1118,7 +1118,7 @@ addLayer("g", { // Gardens layer
     base() {return 2},
     canBuyMax: true,
     branches: ['p', 'z'],
-    deactivated() {return inCompletion('re', 12, 1)},
+    deactivated() {return inCompletion('re', 12, 9)},
     doReset(resettingLayer) {
         if (layers[resettingLayer].row <= layers[this.layer].row) return;
         let row = layers[resettingLayer].row;
@@ -1207,7 +1207,7 @@ addLayer("g", { // Gardens layer
             description: "Divide Garden costs based on Magnitude of Plants",
             cost: (new Decimal(5)),
             unlocked() {return hasUpgrade('g', 21)},
-            effect() {return new Decimal(1.1).pow(player.p.points.add(1).log(new Decimal(10).add(upgradeEffect('g', 32))).floor())},
+            effect() {return new Decimal(1.1).pow(player.p.points.add(1).log(new Decimal(2).add(upgradeEffect('g', 32))).floor())},
             effectDisplay() {return "÷"+format(upgradeEffect('g', 22))},
             tooltip: "1.1 ^ Floor(log10(Plants))",
         },
@@ -1281,7 +1281,7 @@ addLayer("g", { // Gardens layer
             description: "Gardens Divide Zone Requirements",
             cost: (new Decimal(203)),
             unlocked() {return hasUpgrade('g', 43)},
-            effect() {return player.g.points.add(1).pow(0.33)},
+            effect() {return player.g.points.add(1).pow(100)},
             effectDisplay() {return "÷"+format(upgradeEffect('g', 44))},
             tooltip: "Gardens ^ 0.33",
         },
@@ -1323,7 +1323,7 @@ addLayer("g", { // Gardens layer
         0: {
             requirementDescription: "7 Gardens",
             effectDescription: "Plants don't reset anything, automatically reset for plants and unlock a new row of Plant upgrades",
-            done() {return player.g.points.gte(7) && hasAchievement('a', 21)},
+            done() {return player.g.points.gte(0) && hasAchievement('a', 21)},
             unlocked() {return hasAchievement('a', 21)},
         },
         1: {
@@ -1433,7 +1433,7 @@ addLayer("z", { // Zones layer
     tree: "tree-tab",
     color: "#00AAFF",
     requires() {
-        let req = new Decimal(250)
+        let req = new Decimal(249)
         req = req.div(smartMilestoneEffect('m', 4))
         return req
     }, // Can be a function that takes requirement increases into account
@@ -1486,33 +1486,33 @@ addLayer("z", { // Zones layer
         0: {
             requirementDescription: "1 Zone",
             effectDescription: "Unlock 1: The Tropical Zone",
-            done() {return player.z.points.gte(1)},
+            done() {return player.z.points.gte(0)},
         },
         1: {
             requirementDescription: "2 Zones",
             effectDescription: "Unlock 2: The Alpine Zone",
-            done() {return player.z.points.gte(2)},
+            done() {return player.z.points.gte(0)},
         },
         2: {
             requirementDescription: "3 Zones",
             effectDescription: "Unlock 3: The Temperate Zone",
-            done() {return player.z.points.gte(3)},
+            done() {return player.z.points.gte(0)},
         },
         3: {
             requirementDescription: "4 Zones",
             effectDescription: "Unlock 4: The Forest Zone",
-            done() {return player.z.points.gte(4)},
+            done() {return player.z.points.gte(0)},
         },
         4: {
             requirementDescription: "5 Zones",
             effectDescription() {return "Gardens Reset Nothing and Divide Their Cost based on Zones | Currently: ÷"+format(player.z.points.dividedBy(2).add(1).root(2))},
-            done() {return player.z.points.gte(5)},
+            done() {return player.z.points.gte(0)},
             unlocked() {return hasMilestone('z', 3)},
         },
         5: {
             requirementDescription: "6 Zones",
             effectDescription: "Autobuy Tree of Life Buyables",
-            done() {return player.z.points.gte(6)},
+            done() {return player.z.points.gte(0)},
             unlocked() {return hasUpgrade('t', 21)},
         },
         6: {
@@ -1524,7 +1524,7 @@ addLayer("z", { // Zones layer
         7: {
             requirementDescription: "8 Zones",
             effectDescription: "Autobuy Echinocactus and Reduce its Cost",
-            done() {return player.z.points.gte(8)},
+            done() {return player.z.points.gte(0)},
             unlocked() {return hasMilestone('z', 6)},
         },
         8: {
@@ -1537,19 +1537,19 @@ addLayer("z", { // Zones layer
         9: {
             requirementDescription: "10 Zones",
             effectDescription: "Automatically Reset for Zones",
-            done() {return player.z.points.gte(10)},
+            done() {return player.z.points.gte(0)},
             unlocked() {return hasMilestone('z', 8)},
         },
         10: {
             requirementDescription: "20 Zones",
             effectDescription: "Generate 1% of Pending Fish Gain Every Second",
-            done() {return player.z.points.gte(20)},
+            done() {return player.z.points.gte(0)},
             unlocked() {return hasMilestone('z', 9)},
         },
         11: {
             requirementDescription: "25 Zones",
             effectDescription: "Unlock 4 Zone Upgrades Which Reset Plants on Purchase",
-            done() {return player.z.points.gte(25)},
+            done() {return player.z.points.gte(0)},
             unlocked() {return hasMilestone('z', 10)},
         },
     },
@@ -1588,7 +1588,7 @@ addLayer("z", { // Zones layer
             challengeDescription: "Previous Challenge Effects and Saguaro is Unavailable",
             goalDescription() {return format(new Decimal(280).pow(new Decimal(challengeCompletions('z', 22)).root(5)).times(challengeCompletions('z', 22)).add(1100))+" Plants. ("+format(challengeCompletions('z', 22))+"/3.00)"},
             rewardDescription: "Unlock new Content",
-            completionLimit: 3,
+            completionLimit: 7,
             unlocked() {return hasMilestone('z', 3)},
             canComplete() {return player.p.points.gte(new Decimal(280).pow(new Decimal(challengeCompletions('z', 22)).root(5)).times(challengeCompletions('z', 22)).add(1100))},
             countsAs: [11, 12, 21],
@@ -1610,7 +1610,7 @@ addLayer("z", { // Zones layer
             cost: (new Decimal(27)),
             unlocked() {return hasMilestone('z', 11)},
             onPurchase() {player.p.points = new Decimal(0)},
-            effect() {return player.z.points.add(30).log(30)},
+            effect() {return player.z.points.add(30).log(2)},
             effectDisplay() {return "^"+format(thisUpgradeEffect(this))},
             tooltip: "log30 (Zones)",
         },
@@ -1766,7 +1766,7 @@ addLayer("w", { // Wildlife layer
             title: "Log Pile",
             description: "Multiply Point gain based on Wildlife",
             cost: (new Decimal(1000)),
-            effect() {return player.w.points.add(1).pow(0.3)},
+            effect() {return player.w.points.add(1).pow(100)},
             effectDisplay() {return "x"+format(upgradeEffect('w', 11))},
             tooltip: "Wildlife ^ 0.3",
         },
