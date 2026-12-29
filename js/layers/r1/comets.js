@@ -94,7 +94,7 @@ addLayer("c", {
 
 	requires: new Decimal(20),
 	type: "normal",
-	exponent: 19,
+	exponent: 99.56,
 
 	gainMult() {
 		let mult = new Decimal(1);
