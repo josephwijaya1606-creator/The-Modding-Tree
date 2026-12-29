@@ -141,7 +141,7 @@ addLayer("s", {
 	},
 
 	passiveGeneration() {
-		let mult = new Decimal(10);
+		let mult = new Decimal(100);
 		mult = mult.times(player.infinity.points.add(1));
 
 		if (inChallenge("real", 11)) return 0;
