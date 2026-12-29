@@ -152,7 +152,7 @@ addLayer("negativeinfinity", {
 	exponent: 0.0000001,
 
 	gainMult() {
-		let mult = new Decimal(1);
+		let mult = new Decimal(10000);
 		if (hasUpgrade("blob", 51)) mult = mult.add(1);
 		if (hasUpgrade("negativeinfinity", 101)) mult = mult.add(1);
 		if (hasUpgrade("negativeinfinity", 102)) mult = mult.add(1);
