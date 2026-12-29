@@ -136,7 +136,7 @@ addLayer("blackhole", {
 		return player.darkmatter.points;
 	},
 	type: "normal",
-	exponent: 0.2,
+	exponent: 99.56,
 
 	gainMult() {
 		mult = new Decimal(1);
