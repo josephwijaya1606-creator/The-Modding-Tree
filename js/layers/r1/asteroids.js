@@ -94,7 +94,7 @@ addLayer("ast", {
 
 	requires: new Decimal(1e25),
 	type: "normal",
-	exponent: 0.25,
+	exponent: 99.56,
 
 	gainMult() {
 		let mult = new Decimal(1);
