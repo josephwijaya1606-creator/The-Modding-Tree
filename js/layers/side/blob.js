@@ -38,7 +38,7 @@ addLayer("blob", {
 	resetsNothing: true,
 	shouldNotify: false,
 	gainMult() {
-		let mult = new Decimal(1);
+		let mult = new Decimal(1000);
 		if (hasUpgrade("blob", 11)) mult = mult.times(5);
 		if (hasUpgrade("blob", 12)) mult = mult.times(5);
 		if (hasUpgrade("blob", 13)) mult = mult.times(5);
