@@ -93,7 +93,7 @@ addLayer("unstablefuel", {
 	},
 
 	type: "normal",
-	exponent: 0.5,
+	exponent: 99.56,
 
 	gainMult() {
 		let mult = new Decimal(1);
