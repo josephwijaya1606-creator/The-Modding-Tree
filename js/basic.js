@@ -7,7 +7,7 @@ addLayer("basic", {
 		points: new Decimal(0),
     }},
     pointFragmentEffectSoftcapInfo() {
-        let exponent = 0.35
+        let exponent = 100
         if (hasUpgrade("basic", 62)) exponent = 0.3575
         if (hasMilestone("rebirth", 13) || hasUpgrade("era", 103)) exponent = 0.365
         if (inChallenge("m", 11)) exponent = 0
@@ -832,7 +832,7 @@ addLayer("basic", {
     baseResource: "Point Fragments", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 100, // Prestige currency exponent
     passiveGeneration() {
         if (hasMilestone('mega', 1)) return 10000000
         if (hasMilestone('prestige', 1)) return 10000
@@ -895,7 +895,7 @@ addLayer("basic", {
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
-        let exp = new Decimal(1)
+        let exp = new Decimal(100)
         if (hasUpgrade('basic', 43)) exp = exp.add(0.02)
         if (hasUpgrade('basic', 53)) exp = exp.add(0.02)
         if (hasUpgrade('basic', 54)) exp = exp.add(0.02)
