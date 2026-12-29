@@ -7,7 +7,7 @@ addLayer("basic", {
 		points: new Decimal(0),
     }},
     pointFragmentEffectSoftcapInfo() {
-        let exponent = 0.35
+        let exponent = 100
         if (hasUpgrade("basic", 62)) exponent = 0.3575
         if (hasMilestone("rebirth", 13) || hasUpgrade("era", 103)) exponent = 0.365
         if (inChallenge("m", 11)) exponent = 0
@@ -134,7 +134,7 @@ addLayer("basic", {
             description: "Point Fragments boost basic points.",
             cost: new Decimal(7),
             main() {
-                expu3 = 0.16
+                expu3 = 100
                 if (hasMilestone("rebirth", 13)) expu3 = 0.161616
                 if (inChallenge('m', 11)) expu3 = 0
                 softcapDescription13 = ""
@@ -176,7 +176,7 @@ addLayer("basic", {
             description: "Basic Points boosts itself.",
             cost: new Decimal(50),
             main() {
-                expu5 = 0.175
+                expu5 = 100
                 if (inChallenge("sac", 12)) expu5 = 0.111
                 if (hasUpgrade("era", 263)) expu5 = 0.275
                 if (hasUpgrade("era", 135)) expu5 = 0.313
@@ -233,7 +233,7 @@ addLayer("basic", {
             description: "Point Fragments boosts itself",
             cost: new Decimal(750),
             main() {
-                expu8 = 0.1625
+                expu8 = 100
                 if (hasUpgrade("basic", 122)) expu8 = 0.1725
                 if (inChallenge("sac", 12)) expu8 = 0
                 if (inChallenge('m', 11)) expu8 = 0
@@ -282,7 +282,7 @@ addLayer("basic", {
             description: "Point fragments boost itself, again, but less",
             cost: new Decimal(7000),
             main() {
-                expu10 = 0.055
+                expu10 = 100
                 if (hasUpgrade('rebirth', 31)) expu10 = 0.075
                 if (hasUpgrade('prestige', 32)) expu10 = 0.09
                 if (hasUpgrade("era", 515)) expu10 = 0.1
@@ -832,7 +832,7 @@ addLayer("basic", {
     baseResource: "Point Fragments", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 100, // Prestige currency exponent
     passiveGeneration() {
         if (hasMilestone('mega', 1)) return 10000000
         if (hasMilestone('prestige', 1)) return 10000
