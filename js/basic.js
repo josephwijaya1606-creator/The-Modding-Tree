@@ -16,9 +16,9 @@ addLayer("basic", {
             exponent,
             target: "Point Fragments",
             stages: [
-                { label: "Softcap", start: "1e50000000", power: 0.5 },
-                { label: "Supercap", start: "e1.25e12", power: 0.4 },
-                { label: "Hypercap", start: "e2.5e20", power: 0.3 },
+                { label: "Softcap", start: "1e50000000", power: 1 },
+                { label: "Supercap", start: "e1.25e12", power: 1 },
+                { label: "Hypercap", start: "e2.5e20", power: 1 },
             ],
         }
     },
