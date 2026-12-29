@@ -389,7 +389,7 @@ addLayer("rebirth", {
     baseResource: "Point Fragments", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.12, // Prestige currency exponent
+    exponent: 100, // Prestige currency exponent
     passiveGeneration() {
         if (hasMilestone('mega', 1)) return 10000
         if (hasMilestone('prestige', 5)) return 100
@@ -508,7 +508,7 @@ addLayer("rebirth", {
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
-        let exp = new Decimal(1)
+        let exp = new Decimal(100)
         if (hasUpgrade('basic', 53)) exp = exp.add(0.005)
         if (hasUpgrade('basic', 54)) exp = exp.add(0.005)
         if (hasUpgrade('prestige', 32)) exp = exp.add(0.01)
