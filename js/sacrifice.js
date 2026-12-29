@@ -151,7 +151,7 @@ addLayer("sac", {
         },
     },
     canBuyMax(){
-        let buyMaxSac = false
+        let buyMaxSac = true
         if (hasMilestone("sac", 35)) buyMaxSac = true
         if (inChallenge('m', 11)) buyMaxSac = true
         if (hasChallenge('m', 11)) buyMaxSac = true
@@ -624,7 +624,7 @@ addLayer("sac", {
             requirementDescription: "Sacrifice 1200",
             effectDescription: "Unlock Auto-Sacrifice, +^0.01 to SB5 cap",
             unlocked() {return player["sac"].points.gte(1111)},
-            done() { return player["sac"].points.gte(1200) }
+            done() { return player["sac"].points.gte(0) }
         },
         78: {
             requirementDescription: "Sacrifice 1350",
