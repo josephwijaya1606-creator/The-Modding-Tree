@@ -53,7 +53,7 @@ addLayer("sun", {
 		return mult;
 	},
 	gainExp() {
-		return new Decimal(1);
+		return new Decimal(2);
 	},
 	automate() {
 		if (hasMilestone("sun", 6)) {
