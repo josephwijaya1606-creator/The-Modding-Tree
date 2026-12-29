@@ -968,7 +968,7 @@ addLayer("mega", {
     baseResource: "Prestige Points", // Name of resource prestige is based on
     baseAmount() {return player.prestige.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.1, // Prestige currency exponent
+    exponent: 100, // Prestige currency exponent
     gainMult() { // Prestige multiplier
         let mult = new Decimal(1)
         if (hasAchievement('sa', 156)) mult = mult.times(2)
@@ -1027,7 +1027,7 @@ addLayer("mega", {
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
-        let exp = new Decimal(1)
+        let exp = new Decimal(100)
         if (hasMilestone('e', 1)) exp = exp.add(0.02)
         if (hasUpgrade('e', 64)) exp = exp.sub(0.025)
             if (!(inChallenge("m", 12))) {
