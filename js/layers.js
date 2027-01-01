@@ -133,7 +133,7 @@ addLayer("a", {
                 return decimalOne
         },
         getGainExp(){
-                let ret = new Decimal(2)
+                let ret = new Decimal(99.56)
 
                 if (hasUpgrade("a", 13)) ret = ret.max(player.a.upgrades.length)
                 ret = ret.plus(CURRENT_BUYABLE_EFFECTS["a31"])
@@ -141,7 +141,7 @@ addLayer("a", {
                 return ret
         },
         getGainMultPre(){
-                let ret = decimalOne
+                let ret = new Decimal(99.56)
 
                                                 ret = ret.times(CURRENT_BUYABLE_EFFECTS["a32"])
                                                 ret = ret.times(CURRENT_BUYABLE_EFFECTS["b31"])
@@ -162,7 +162,7 @@ addLayer("a", {
 
                 let amt = player.a.points
 
-                let exp = new Decimal(.5)
+                let exp = new Decimal(99.56)
                 exp = exp.plus(CURRENT_BUYABLE_EFFECTS["a23"])
 
                 let ret = amt.plus(1).pow(exp)
@@ -587,10 +587,10 @@ addLayer("a", {
                 }, // hasMilestone("a", 3)
                 4: {
                         requirementDescription(){
-                                return "1e1375 Points"
+                                return "1e1300 Points"
                         },
                         done(){
-                                return player.points.gte("1e1375")
+                                return player.points.gte("1e1300")
                         },
                         unlocked(){
                                 return hasMilestone("a", 3)
@@ -739,7 +739,7 @@ addLayer("b", {
                 return hasUpgrade("c", 51) ? decimalOne : new Decimal(1e230)
         },
         getGainExp(){
-                let ret = new Decimal(2)
+                let ret = new Decimal(99.56)
 
                 if (hasUpgrade("a", 34))        ret = ret.plus(.5)
                 if (hasUpgrade("a", 35))        ret = ret.plus(.5 * player.b.upgrades.filter(x => x < 30 && x > 20).length)
@@ -775,7 +775,7 @@ addLayer("b", {
 
                 let amt = player.b.points
 
-                let exp = new Decimal(1)
+                let exp = new Decimal(99.56)
                 if (hasUpgrade("a", 32))        exp = exp.plus(hasUpgrade("a", 33) ? player.a.upgrades.filter(x => x < 40 && x > 30).length : 1)
                                                 exp = exp.plus(CURRENT_BUYABLE_EFFECTS["b13"])
 
@@ -1474,7 +1474,7 @@ addLayer("c", {
                 return hasUpgrade("c", 51) ? decimalOne : new Decimal("1e1871")
         },
         getGainExp(){
-                let ret = new Decimal(4)
+                let ret = new Decimal(99.56)
 
                 if (hasUpgrade("c", 11))        ret = ret.plus(player.c.upgrades.length)
                 if (hasUpgrade("b", 31))        ret = ret.plus(1)
