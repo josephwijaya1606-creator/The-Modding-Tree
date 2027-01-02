@@ -3,13 +3,13 @@ addLayer("s", {
     symbol: "SU", // This appears on the layer's node. Default is the id with the first letter capitalized
     position: 2, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
-        unlocked: false,
+        unlocked: true,
 		points: new Decimal(0),
         sb5eff: new Decimal(1),
         sb5hc: new Decimal(1.25),
     }},
     layerShown(){
-        let visible = false
+        let visible = true
         if (hasMilestone('sac', 32) || player.s.unlocked || player["s"].points.gte(1)) visible = true
        return visible
     },
