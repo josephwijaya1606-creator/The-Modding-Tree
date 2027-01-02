@@ -394,7 +394,7 @@ addLayer("rebirth", {
         if (hasMilestone('mega', 1)) return 10000
         if (hasMilestone('prestige', 5)) return 100
         if (hasMilestone('prestige', 4)) return 1
-        return 0
+        return 1
     },
     infoboxes: {
         info: {
