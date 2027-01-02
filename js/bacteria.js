@@ -3,7 +3,7 @@ addLayer("bacteria", {
     symbol: "BA", // This appears on the layer's node. Default is the id with the first letter capitalized
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
-        unlocked: false,
+        unlocked: true,
 		points: new Decimal(0),
         maxreset: new Decimal(0),
         sp: new Decimal(0), // Skill Points for Skill Tree
@@ -16,7 +16,7 @@ addLayer("bacteria", {
         hint: true,
     }},
     layerShown(){
-        let visible = false
+        let visible = true
         if (hasUpgrade("c", 74)) visible = true
         if (player.bacteria.unlocked) visible = true
         return visible
