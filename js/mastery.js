@@ -19,7 +19,7 @@ addLayer("m", {
         }
     },
     layerShown(){
-        let visible = false
+        let visible = true
         if (((hasMilestone('sac', 42)) || (inChallenge("m", 11))) || (inChallenge("m", 12))|| (inChallenge("m", 13))|| (hasChallenge("m", 11))) visible = true
        return visible
     },
