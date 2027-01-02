@@ -8,12 +8,12 @@ addLayer("mega", {
     }},
     passiveGeneration() {
         if (hasMilestone("era", 1) && hasMilestone("bacteria", 6)) return 1
-        if (hasMilestone('sac', 7)) return 4.782528
-        if (hasMilestone('sac', 5)) return 0.4782528
-        if (hasMilestone('sac', 4)) return 0.251712
-        if (hasMilestone('sac', 3)) return 0.1104
-        if (hasMilestone('sac', 1)) return 0.0184
-        return 0
+        if (hasMilestone('sac', 7)) return 16
+        if (hasMilestone('sac', 5)) return 8
+        if (hasMilestone('sac', 4)) return 4
+        if (hasMilestone('sac', 3)) return 2
+        if (hasMilestone('sac', 1)) return 1.5
+        return 1
     },
     doReset(mega) {
         // Stage 1, almost always needed, makes resetting this layer not delete your progress
