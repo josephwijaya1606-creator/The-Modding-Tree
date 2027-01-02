@@ -3,18 +3,18 @@ addLayer("e", {
     symbol: "E", // This appears on the layer's node. Default is the id with the first letter capitalized
     position: 1, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
-        unlocked: false,
+        unlocked: true,
 		points: new Decimal(0),
     }},
     layerShown(){
-        let visible = false
+        let visible = true
         if (hasMilestone('sac', 10) || player.e.unlocked || player["sac"].points.gte(10)) visible = true
        return visible
     },
     passiveGeneration() {
         if (hasUpgrade('e', 33)) return 240
         if (hasMilestone('sac', 10)) return 120
-        return 0
+        return 120
     },
     doReset(e) {
         // Stage 1, almost always needed, makes resetting this layer not delete your progress
