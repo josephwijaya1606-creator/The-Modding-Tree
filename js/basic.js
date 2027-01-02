@@ -7,7 +7,7 @@ addLayer("basic", {
 		points: new Decimal(0),
     }},
     pointFragmentEffectSoftcapInfo() {
-        let exponent = 0.35
+        let exponent = 0.45
         if (hasUpgrade("basic", 62)) exponent = 0.3575
         if (hasMilestone("rebirth", 13) || hasUpgrade("era", 103)) exponent = 0.365
         if (inChallenge("m", 11)) exponent = 0
@@ -838,7 +838,7 @@ addLayer("basic", {
         if (hasMilestone('prestige', 1)) return 10000
         if (hasMilestone('rebirth', 5)) return 100
         if (hasMilestone('rebirth', 3)) return 1
-        return 0
+        return 1
     },
     gainMult() { // Prestige multiplier
         let mult = new Decimal(1)
