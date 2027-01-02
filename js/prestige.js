@@ -14,7 +14,7 @@ addLayer("prestige", {
      passiveGeneration() {
         if (hasMilestone('mega', 5)) return 50
         if (hasMilestone('mega', 4)) return 1
-        return 0
+        return 1
     },
     upgrades: {
         11: {
