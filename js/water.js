@@ -14,7 +14,7 @@ addLayer("w", {
     passiveGeneration() {
         if (hasMilestone('s', 5)) return 5
         if (inChallenge("m", 11) && hasUpgrade("w", 31)) return 0.4
-        return 0
+        return 5
     },
     tabFormat: {
         "Upgrades": {
