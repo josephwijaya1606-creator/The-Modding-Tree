@@ -15,7 +15,7 @@ addLayer("s", {
     },
     passiveGeneration() {
         if (hasUpgrade('s', 42)) return (buyableEffect('s', 12))
-        return 0
+        return 1
     },
     tabFormat: {
         "Main tab": {
