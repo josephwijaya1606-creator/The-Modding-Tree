@@ -7,7 +7,7 @@ addLayer("w", {
 		points: new Decimal(0),
     }},
     layerShown(){
-        let visible = false
+        let visible = true
         if (hasMilestone('s', 5) || player.w.unlocked) visible = true
        return visible
     },
