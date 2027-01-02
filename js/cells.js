@@ -16,7 +16,7 @@ addLayer("c", {
         massiveCapStart: new Decimal(2).pow(1024)
     }},
     layerShown(){
-        let visible = false
+        let visible = true
         if (player.sac.points.gte(689000)) visible = true
        return visible
     },
