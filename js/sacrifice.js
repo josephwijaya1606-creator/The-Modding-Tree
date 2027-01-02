@@ -151,7 +151,7 @@ addLayer("sac", {
         },
     },
     canBuyMax(){
-        let buyMaxSac = false
+        let buyMaxSac = true
         if (hasMilestone("sac", 35)) buyMaxSac = true
         if (inChallenge('m', 11)) buyMaxSac = true
         if (hasChallenge('m', 11)) buyMaxSac = true
@@ -1256,7 +1256,7 @@ addLayer("sac", {
     resetsNothing: function() {
         if (hasMilestone("era", 1)) return true
         if (hasUpgrade("mega", 92)) return true
-        return false
+        return true
     },
     exponent() {
         let exp = new Decimal(3.6)
@@ -1323,7 +1323,7 @@ addLayer("sac", {
     autoPrestige() {
         if (hasMilestone("era", 2)) return true
         if (hasMilestone("sac", 77)) return true
-        else return false
+        else return true
     },
     row: 5, // Row the layer is in on the tree (0 is the first row)
     hotkeys: [
